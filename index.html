@@ -4,512 +4,1071 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SEN Academy Library</title>
+
 <style>
 :root {
-  --navy:#233653;
-  --blue:#416b9d;
-  --pale:#edf3fa;
-  --white:#fff;
-  --text:#263448;
-  --muted:#718096;
-  --border:#dce4ee;
-  --green:#27835e;
-  --red:#bd4c4c;
+  --navy:#243653;
+  --blue:#496b9b;
+  --pale:#edf2f8;
+  --white:#ffffff;
+  --text:#253044;
+  --border:#dce3ed;
+  --green:#27845c;
+  --red:#b84a4a;
 }
+
 * { box-sizing:border-box; }
+
 body {
   margin:0;
-  background:#f3f6fa;
-  color:var(--text);
   font-family:Arial,sans-serif;
+  background:#f4f6fa;
+  color:var(--text);
 }
+
 header {
   background:var(--navy);
   color:white;
-  padding:22px 28px;
+  padding:22px;
 }
-header h1 { margin:0 0 5px; font-size:25px; }
-header p { margin:0; opacity:.8; }
-.layout { display:flex; min-height:calc(100vh - 85px); }
+
+header h1 { margin:0 0 5px; }
+header p { margin:0; opacity:.85; }
+
 nav {
-  width:225px;
   background:white;
-  border-right:1px solid var(--border);
-  padding:18px 12px;
-  flex-shrink:0;
-}
-nav button {
-  width:100%;
-  display:block;
-  border:0;
-  background:transparent;
-  text-align:left;
-  padding:13px;
-  border-radius:8px;
-  margin-bottom:5px;
-  cursor:pointer;
-  color:var(--text);
-  font-size:14px;
-}
-nav button:hover,nav button.active { background:var(--pale); color:var(--blue); }
-main { flex:1; padding:28px; min-width:0; }
-.page { display:none; }
-.page.active { display:block; }
-h2 { margin-top:0; }
-.cards {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
-  gap:15px;
-  margin:20px 0;
-}
-.card,.panel {
-  background:white;
-  padding:19px;
-  border:1px solid var(--border);
-  border-radius:12px;
-}
-.card strong { display:block; font-size:28px; margin-top:9px; color:var(--blue); }
-.toolbar {
+  padding:10px;
   display:flex;
   flex-wrap:wrap;
-  gap:10px;
-  margin:18px 0;
+  gap:8px;
+  border-bottom:1px solid var(--border);
 }
-button.primary,button.secondary,button.danger {
+
+nav button {
+  background:var(--pale);
+  color:var(--navy);
+}
+
+button {
   border:0;
-  padding:10px 15px;
   border-radius:7px;
+  padding:10px 14px;
+  background:var(--blue);
+  color:white;
   cursor:pointer;
-  font-weight:600;
+  font-size:14px;
 }
-.primary { background:var(--blue); color:white; }
-.secondary { background:var(--pale); color:var(--navy); }
-.danger { background:#fbeaea; color:var(--red); }
-input,select,textarea {
-  width:100%;
-  padding:10px;
-  border:1px solid var(--border);
-  border-radius:7px;
+
+button:hover { opacity:.85; }
+
+button.danger { background:var(--red); }
+button.success { background:var(--green); }
+
+main {
+  max-width:1250px;
+  margin:auto;
+  padding:22px;
+}
+
+.page { display:none; }
+.page.active { display:block; }
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+  margin-bottom:22px;
+}
+
+.card {
   background:white;
-  font:inherit;
-  margin:5px 0 13px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:18px;
 }
-label { font-size:13px; font-weight:600; }
-.search { max-width:350px; }
+
+.card h3 {
+  margin:0 0 10px;
+  font-size:15px;
+  color:#65728a;
+}
+
+.number {
+  font-size:30px;
+  font-weight:bold;
+  color:var(--navy);
+}
+
+.panel {
+  background:white;
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin-bottom:18px;
+}
+
+.panel h2 { margin-top:0; }
+
+input,select {
+  width:100%;
+  padding:11px;
+  border:1px solid #cbd4e0;
+  border-radius:6px;
+  margin:5px 0 12px;
+  background:white;
+  font-size:14px;
+}
+
+label {
+  font-weight:bold;
+  font-size:13px;
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:12px;
+}
+
+.table-wrap { overflow-x:auto; }
+
 table {
   width:100%;
   border-collapse:collapse;
   background:white;
-  border-radius:10px;
-  overflow:hidden;
 }
+
 th,td {
-  text-align:left;
-  padding:12px;
+  padding:11px;
   border-bottom:1px solid var(--border);
+  text-align:left;
   font-size:13px;
 }
-th { background:var(--pale); }
-.table-wrap { overflow-x:auto; }
-.tag {
-  background:#e8f4ee;
-  color:var(--green);
+
+th {
+  background:#edf2f8;
+  color:var(--navy);
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+}
+
+.small { font-size:12px; color:#65728a; }
+
+.status {
+  display:inline-block;
+  background:#e8f4ed;
+  color:#24754e;
+  padding:4px 8px;
   border-radius:20px;
-  padding:4px 9px;
-  font-size:12px;
 }
-.empty { color:var(--muted); padding:25px; text-align:center; }
-.modal {
+
+.empty {
+  text-align:center;
+  color:#788397;
+  padding:25px;
+}
+
+#message {
+  padding:12px;
+  border-radius:7px;
+  margin-bottom:15px;
   display:none;
-  position:fixed;
-  inset:0;
-  background:#17243899;
-  z-index:10;
-  align-items:center;
-  justify-content:center;
-  padding:15px;
+  background:#e8f4ed;
+  color:#24754e;
 }
-.modal.open { display:flex; }
-.dialog {
-  background:white;
-  padding:24px;
-  border-radius:12px;
-  width:min(500px,100%);
-  max-height:90vh;
-  overflow:auto;
-}
-.dialog h3 { margin-top:0; }
-.form-actions { display:flex; gap:10px; justify-content:flex-end; }
-.notice { color:var(--muted); font-size:13px; }
-@media(max-width:700px) {
-  .layout { display:block; }
-  nav { width:100%; display:grid; grid-template-columns:repeat(2,1fr); }
-  main { padding:16px; }
-  header { padding:18px; }
+
+@media(max-width:600px) {
+  main { padding:12px; }
+  header { padding:17px; }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <h1> SEN Academy</h1>
-  <p>Library and Pupil Management System</p>
+  <h1>SEN Academy Library</h1>
+  <p>Library Management System</p>
 </header>
 
-<div class="layout">
 <nav>
-  <button class="active" data-page="dashboard">🏠 Dashboard</button>
-  <button data-page="pupils">👩‍🎓 Pupil Register</button>
-  <button data-page="books">📚 Book Catalogue</button>
-  <button data-page="loans">📖 Borrow & Return</button>
-  <button data-page="approvals">✅ Approvals</button>
-  <button data-page="settings">⚙️ Settings & Help</button>
+  <button onclick="showPage('dashboard')">Dashboard</button>
+  <button onclick="showPage('pupils')">Pupil Register</button>
+  <button onclick="showPage('books')">Book Catalogue</button>
+  <button onclick="showPage('loans')">Borrow & Return</button>
+  <button onclick="showPage('settings')">Settings & Help</button>
 </nav>
 
 <main>
+
+<div id="message"></div>
+
+<!-- DASHBOARD -->
 <section id="dashboard" class="page active">
   <h2>Library Dashboard</h2>
-  <p>Welcome to SEN Academy Library Management.</p>
+
   <div class="cards">
-    <div class="card">Registered pupils<strong id="pupilCount">0</strong></div>
-    <div class="card">Books in catalogue<strong id="bookCount">0</strong></div>
-    <div class="card">Active loans<strong id="loanCount">0</strong></div>
-    <div class="card">Pending approvals<strong id="approvalCount">0</strong></div>
-  </div>
-  <div class="panel">
-    <h3>Quick actions</h3>
-    <div class="toolbar">
-      <button class="primary" onclick="openPupil()">+ Add pupil</button>
-      <button class="secondary" onclick="openBook()">+ Add book</button>
-      <button class="secondary" onclick="showPage('loans')">Manage loans</button>
+    <div class="card">
+      <h3>Registered pupils</h3>
+      <div class="number" id="totalPupils">0</div>
     </div>
-    <p class="notice">Your library records are stored in this browser on this device.</p>
+    <div class="card">
+      <h3>Books in catalogue</h3>
+      <div class="number" id="totalBooks">0</div>
+    </div>
+    <div class="card">
+      <h3>Books currently borrowed</h3>
+      <div class="number" id="totalLoans">0</div>
+    </div>
+    <div class="card">
+      <h3>Available books</h3>
+      <div class="number" id="availableBooks">0</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Welcome</h2>
+    <p>Welcome to the SEN Academy Library Management System.</p>
+    <p>Use the navigation buttons to manage pupils, books and borrowing records.</p>
   </div>
 </section>
 
+<!-- PUPILS -->
 <section id="pupils" class="page">
   <h2>Pupil Register</h2>
-  <p>Manage pupil details, year groups and student IDs.</p>
-  <div class="toolbar">
-    <button class="primary" onclick="openPupil()">+ Add pupil</button>
-    <button class="secondary" onclick="document.getElementById('csvFile').click()">Import CSV</button>
-    <button class="secondary" onclick="exportPupils()">Export pupils</button>
-    <input type="file" id="csvFile" accept=".csv,.txt" hidden onchange="importPupils(event)">
+
+  <div class="panel">
+    <h3>Import pupil records</h3>
+    <p class="small">
+      Import a CSV or tab-separated file. The system can recognise headings
+      such as Name, Year Group, Student ID and Class.
+    </p>
+
+    <input type="file" id="pupilFile" accept=".csv,.txt,.tsv">
+
+    <button onclick="importPupils()">Import pupils</button>
+    <button onclick="exportPupils()">Export pupil register</button>
+
+    <p class="small">
+      Expected columns: Name, Year Group, Student ID, Class.
+      Existing pupil IDs will be updated instead of duplicated.
+    </p>
   </div>
-  <input class="search" id="pupilSearch" placeholder="Search pupils..." oninput="renderPupils()">
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Student ID</th><th>Name</th><th>Year group</th><th>Class</th><th>Actions</th></tr></thead>
-      <tbody id="pupilRows"></tbody>
-    </table>
+
+  <div class="panel">
+    <h3 id="pupilFormTitle">Add a pupil</h3>
+
+    <form id="pupilForm">
+      <input type="hidden" id="editPupilId">
+
+      <div class="form-grid">
+        <div>
+          <label for="pupilName">Pupil name</label>
+          <input id="pupilName" required>
+        </div>
+
+        <div>
+          <label for="pupilYear">Year group</label>
+          <select id="pupilYear" required>
+            <option value="">Choose year</option>
+            <option>Reception</option>
+            <option>Year 1</option>
+            <option>Year 2</option>
+            <option>Year 3</option>
+            <option>Year 4</option>
+            <option>Year 5</option>
+            <option>Year 6</option>
+            <option>Year 7</option>
+            <option>Year 8</option>
+            <option>Year 9</option>
+            <option>Year 10</option>
+            <option>Year 11</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="pupilStudentId">Student ID</label>
+          <input id="pupilStudentId" required>
+        </div>
+
+        <div>
+          <label for="pupilClass">SEN class</label>
+          <select id="pupilClass" required>
+            <option value="">Choose class</option>
+            <option>SEN 101</option>
+            <option>SEN 102</option>
+            <option>SEN 103</option>
+            <option>SEN 104</option>
+            <option>SEN 105</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit">Save pupil</button>
+      <button type="button" onclick="resetPupilForm()">Clear form</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h3>All pupils</h3>
+    <input id="pupilSearch" placeholder="Search pupils..." oninput="renderPupils()">
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Year</th>
+            <th>Student ID</th>
+            <th>Class</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="pupilRows"></tbody>
+      </table>
+    </div>
+
+    <p id="pupilCount" class="small"></p>
   </div>
 </section>
 
+<!-- BOOKS -->
 <section id="books" class="page">
   <h2>Book Catalogue</h2>
-  <p>Add and manage books in the library.</p>
-  <div class="toolbar">
-    <button class="primary" onclick="openBook()">+ Add book</button>
-    <button class="secondary" onclick="exportBooks()">Export books</button>
+
+  <div class="panel">
+    <h3>Add a book</h3>
+
+    <form id="bookForm">
+      <div class="form-grid">
+        <div>
+          <label for="bookTitle">Book title</label>
+          <input id="bookTitle" required>
+        </div>
+
+        <div>
+          <label for="bookAuthor">Author</label>
+          <input id="bookAuthor">
+        </div>
+
+        <div>
+          <label for="bookIsbn">Book ID / ISBN</label>
+          <input id="bookIsbn" required>
+        </div>
+
+        <div>
+          <label for="bookCategory">Category</label>
+          <input id="bookCategory">
+        </div>
+
+        <div>
+          <label for="bookCopies">Number of copies</label>
+          <input id="bookCopies" type="number" min="1" value="1" required>
+        </div>
+      </div>
+
+      <button type="submit">Add book</button>
+    </form>
   </div>
-  <input class="search" id="bookSearch" placeholder="Search books..." oninput="renderBooks()">
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Book ID</th><th>Title</th><th>Author</th><th>Copies</th><th>Actions</th></tr></thead>
-      <tbody id="bookRows"></tbody>
-    </table>
+
+  <div class="panel">
+    <h3>Catalogue</h3>
+    <input id="bookSearch" placeholder="Search books..." oninput="renderBooks()">
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Book ID</th>
+            <th>Category</th>
+            <th>Copies</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="bookRows"></tbody>
+      </table>
+    </div>
   </div>
 </section>
 
+<!-- LOANS -->
 <section id="loans" class="page">
   <h2>Borrow & Return</h2>
-  <p>Record books borrowed by registered pupils.</p>
-  <div class="toolbar">
-    <button class="primary" onclick="openLoan()">+ New loan</button>
+
+  <div class="panel">
+    <h3>Record a book loan</h3>
+
+    <form id="loanForm">
+      <label for="loanPupil">Pupil</label>
+      <select id="loanPupil" required></select>
+
+      <label for="loanBook">Book</label>
+      <select id="loanBook" required></select>
+
+      <button type="submit">Record loan</button>
+    </form>
   </div>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Pupil</th><th>Book</th><th>Borrowed</th><th>Status</th><th>Action</th></tr></thead>
-      <tbody id="loanRows"></tbody>
-    </table>
+
+  <div class="panel">
+    <h3>Current loans</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Pupil</th>
+            <th>Book</th>
+            <th>Date borrowed</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="loanRows"></tbody>
+      </table>
+    </div>
   </div>
 </section>
 
-<section id="approvals" class="page">
-  <h2>Approvals</h2>
-  <p>Review new loan requests.</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Pupil</th><th>Book</th><th>Requested</th><th>Action</th></tr></thead>
-      <tbody id="approvalRows"></tbody>
-    </table>
-  </div>
-</section>
-
+<!-- SETTINGS -->
 <section id="settings" class="page">
   <h2>Settings & Help</h2>
+
   <div class="panel">
-    <h3>Year groups</h3>
-    <p>Reception, Year 1, Year 2, Year 3, Year 4, Year 5, Year 6, Year 7, Year 8, Year 9, Year 10 and Year 11.</p>
-    <h3>Data storage</h3>
-    <p>Records are saved in this browser using local storage. They do not automatically synchronise to other devices.</p>
-    <button class="secondary" onclick="backupData()">Download full backup</button>
-    <p class="notice">Use fictional pupil records for testing. Do not enter real children's personal information into a public website or an unapproved system.</p>
+    <h3>Data backup</h3>
+    <p>Download a backup of the information saved in this browser.</p>
+    <button onclick="downloadBackup()">Download backup</button>
+  </div>
+
+  <div class="panel">
+    <h3>Import help</h3>
+    <p>Your pupil file should have one pupil per row.</p>
+    <p>Recommended headings:</p>
+    <p><strong>Name, Year Group, Student ID, Class</strong></p>
+    <p>CSV files exported from spreadsheet software are supported.
+       Tab-separated files are supported too.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Important information</h3>
+    <p>This is a local demonstration system. Data is stored in the browser
+       on the device being used. It does not synchronise between devices.</p>
+    <p>Do not enter real pupil information or sensitive information.</p>
   </div>
 </section>
+
 </main>
-</div>
-
-<div class="modal" id="pupilModal">
- <div class="dialog">
-  <h3 id="pupilModalTitle">Add pupil</h3>
-  <form id="pupilForm">
-   <input type="hidden" id="pupilEditId">
-   <label>Student ID</label><input id="pupilId" required>
-   <label>Pupil name</label><input id="pupilName" required>
-   <label>Year group</label>
-   <select id="pupilYear" required></select>
-   <label>Class</label>
-   <select id="pupilClass">
-    <option value="">Not assigned</option>
-    <option>SEN 101</option><option>SEN 102</option>
-    <option>SEN 103</option><option>SEN 104</option><option>SEN 105</option>
-   </select>
-   <div class="form-actions">
-    <button type="button" class="secondary" onclick="closeModal('pupilModal')">Cancel</button>
-    <button class="primary" type="submit">Save pupil</button>
-   </div>
-  </form>
- </div>
-</div>
-
-<div class="modal" id="bookModal">
- <div class="dialog">
-  <h3 id="bookModalTitle">Add book</h3>
-  <form id="bookForm">
-   <input type="hidden" id="bookEditId">
-   <label>Book ID</label><input id="bookId" required>
-   <label>Book title</label><input id="bookTitle" required>
-   <label>Author</label><input id="bookAuthor">
-   <label>Total copies</label><input id="bookCopies" type="number" min="1" value="1" required>
-   <div class="form-actions">
-    <button type="button" class="secondary" onclick="closeModal('bookModal')">Cancel</button>
-    <button class="primary" type="submit">Save book</button>
-   </div>
-  </form>
- </div>
-</div>
-
-<div class="modal" id="loanModal">
- <div class="dialog">
-  <h3>New loan request</h3>
-  <form id="loanForm">
-   <label>Pupil</label><select id="loanPupil" required></select>
-   <label>Book</label><select id="loanBook" required></select>
-   <div class="form-actions">
-    <button type="button" class="secondary" onclick="closeModal('loanModal')">Cancel</button>
-    <button class="primary" type="submit">Submit request</button>
-   </div>
-  </form>
- </div>
-</div>
 
 <script>
-const years = ["Reception","Year 1","Year 2","Year 3","Year 4","Year 5","Year 6","Year 7","Year 8","Year 9","Year 10","Year 11"];
+"use strict";
 
-let pupils = load("sen_pupils");
-let books = load("sen_books");
-let loans = load("sen_loans");
-let approvals = load("sen_approvals");
+/* ------------------------------
+   DATA STORAGE
+------------------------------ */
 
-function load(key) {
- try { return JSON.parse(localStorage.getItem(key)) || []; }
- catch { return []; }
-}
-function save() {
- localStorage.setItem("sen_pupils",JSON.stringify(pupils));
- localStorage.setItem("sen_books",JSON.stringify(books));
- localStorage.setItem("sen_loans",JSON.stringify(loans));
- localStorage.setItem("sen_approvals",JSON.stringify(approvals));
- renderAll();
-}
-function showPage(id) {
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
- document.getElementById(id).classList.add("active");
- renderAll();
-}
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+let pupils = loadData("senLibraryPupils");
+let books = loadData("senLibraryBooks");
+let loans = loadData("senLibraryLoans");
 
-function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+function loadData(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveData() {
+  localStorage.setItem("senLibraryPupils", JSON.stringify(pupils));
+  localStorage.setItem("senLibraryBooks", JSON.stringify(books));
+  localStorage.setItem("senLibraryLoans", JSON.stringify(loans));
+  renderAll();
+}
+
+function makeId() {
+  return "ID-" + Date.now().toString(36) +
+    "-" + Math.random().toString(36).slice(2,8);
+}
+
+function message(text) {
+  const box = document.getElementById("message");
+  box.textContent = text;
+  box.style.display = "block";
+  window.scrollTo({top:0,behavior:"smooth"});
+  setTimeout(() => box.style.display = "none", 5000);
+}
+
+/* ------------------------------
+   NAVIGATION
+------------------------------ */
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.getElementById(page).classList.add("active");
+  renderAll();
+}
+
+/* ------------------------------
+   CSV / TSV READER
+------------------------------ */
+
+function parseCSV(text) {
+  text = text.replace(/^\uFEFF/, "");
+
+  const firstLine = text.split(/\r?\n/)[0] || "";
+  const delimiter = firstLine.includes("\t") ? "\t" : ",";
+
+  const rows = [];
+  let row = [];
+  let field = "";
+  let quoted = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    const next = text[i + 1];
+
+    if (char === '"' && quoted && next === '"') {
+      field += '"';
+      i++;
+    } else if (char === '"') {
+      quoted = !quoted;
+    } else if (char === delimiter && !quoted) {
+      row.push(field.trim());
+      field = "";
+    } else if ((char === "\n" || char === "\r") && !quoted) {
+      if (char === "\r" && next === "\n") i++;
+      row.push(field.trim());
+
+      if (row.some(value => value !== "")) {
+        rows.push(row);
+      }
+
+      row = [];
+      field = "";
+    } else {
+      field += char;
+    }
+  }
+
+  row.push(field.trim());
+
+  if (row.some(value => value !== "")) {
+    rows.push(row);
+  }
+
+  return rows;
+}
+
+function normaliseHeader(value) {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+}
+
+function importPupils() {
+  const fileInput = document.getElementById("pupilFile");
+  const file = fileInput.files[0];
+
+  if (!file) {
+    message("Please choose a pupil file first.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(event) {
+    try {
+      const rows = parseCSV(event.target.result);
+
+      if (rows.length < 1) {
+        message("The file appears to be empty.");
+        return;
+      }
+
+      const headers = rows[0].map(normaliseHeader);
+
+      const findColumn = (possibleNames, fallback) => {
+        const index = headers.findIndex(header =>
+          possibleNames.includes(header)
+        );
+        return index >= 0 ? index : fallback;
+      };
+
+      const nameCol = findColumn(
+        ["name","pupilname","studentname","fullname"], 0
+      );
+
+      const yearCol = findColumn(
+        ["year","yeargroup","schoolyear","yearlevel"], 1
+      );
+
+      const idCol = findColumn(
+        ["studentid","pupilid","id","admissionnumber"], 2
+      );
+
+      const classCol = findColumn(
+        ["class","senclass","classgroup","form"], 3
+      );
+
+      const hasHeader = headers.some(header =>
+        ["name","pupilname","studentname","fullname"].includes(header)
+      );
+
+      const start = hasHeader ? 1 : 0;
+
+      let added = 0;
+      let updated = 0;
+      let skipped = 0;
+
+      for (let i = start; i < rows.length; i++) {
+        const cells = rows[i];
+
+        const name = (cells[nameCol] || "").trim();
+        const year = (cells[yearCol] || "").trim();
+        const studentId = (cells[idCol] || "").trim();
+        const className = (cells[classCol] || "").trim();
+
+        if (!name) {
+          skipped++;
+          continue;
+        }
+
+        const existing = studentId
+          ? pupils.find(p => p.studentId.toLowerCase() === studentId.toLowerCase())
+          : null;
+
+        if (existing) {
+          existing.name = name;
+          existing.year = year || existing.year;
+          existing.className = className || existing.className;
+          updated++;
+        } else {
+          pupils.push({
+            id: makeId(),
+            name,
+            year,
+            studentId: studentId || makeId(),
+            className
+          });
+          added++;
+        }
+      }
+
+      saveData();
+      fileInput.value = "";
+
+      message(
+        "Import complete! Added: " + added +
+        " | Updated: " + updated +
+        " | Skipped blank rows: " + skipped
+      );
+
+    } catch(error) {
+      message("There was a problem reading the file. Please check its format.");
+      console.error(error);
+    }
+  };
+
+  reader.onerror = function() {
+    message("The file could not be read.");
+  };
+
+  reader.readAsText(file);
+}
+
+/* ------------------------------
+   PUPIL REGISTER
+------------------------------ */
+
+document.getElementById("pupilForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const editId = document.getElementById("editPupilId").value;
+
+  const pupil = {
+    name: document.getElementById("pupilName").value.trim(),
+    year: document.getElementById("pupilYear").value,
+    studentId: document.getElementById("pupilStudentId").value.trim(),
+    className: document.getElementById("pupilClass").value
+  };
+
+  if (!pupil.name || !pupil.studentId) {
+    message("Please enter a name and student ID.");
+    return;
+  }
+
+  const duplicate = pupils.find(p =>
+    p.studentId.toLowerCase() === pupil.studentId.toLowerCase() &&
+    p.id !== editId
+  );
+
+  if (duplicate) {
+    message("That student ID is already in use.");
+    return;
+  }
+
+  if (editId) {
+    const index = pupils.findIndex(p => p.id === editId);
+    if (index !== -1) {
+      pupils[index] = {...pupils[index], ...pupil};
+    }
+    message("Pupil updated.");
+  } else {
+    pupils.push({id:makeId(), ...pupil});
+    message("Pupil added.");
+  }
+
+  resetPupilForm();
+  saveData();
+});
+
+function resetPupilForm() {
+  document.getElementById("pupilForm").reset();
+  document.getElementById("editPupilId").value = "";
+  document.getElementById("pupilFormTitle").textContent = "Add a pupil";
+}
+
+function editPupil(id) {
+  const pupil = pupils.find(p => p.id === id);
+  if (!pupil) return;
+
+  document.getElementById("editPupilId").value = pupil.id;
+  document.getElementById("pupilName").value = pupil.name;
+  document.getElementById("pupilYear").value = pupil.year;
+  document.getElementById("pupilStudentId").value = pupil.studentId;
+  document.getElementById("pupilClass").value = pupil.className;
+  document.getElementById("pupilFormTitle").textContent = "Edit pupil";
+
+  showPage("pupils");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deletePupil(id) {
+  const pupil = pupils.find(p => p.id === id);
+  if (!pupil) return;
+
+  if (!confirm("Delete " + pupil.name + " from the register?")) return;
+
+  pupils = pupils.filter(p => p.id !== id);
+  loans = loans.filter(l => l.pupilId !== id);
+  saveData();
+  message("Pupil deleted.");
+}
+
+function renderPupils() {
+  const search = document.getElementById("pupilSearch").value.toLowerCase();
+
+  const filtered = pupils.filter(p =>
+    [p.name,p.year,p.studentId,p.className]
+      .some(value => String(value || "").toLowerCase().includes(search))
+  );
+
+  const body = document.getElementById("pupilRows");
+
+  body.innerHTML = "";
+
+  if (!filtered.length) {
+    body.innerHTML = '<tr><td colspan="5" class="empty">No pupils found.</td></tr>';
+  } else {
+    filtered.forEach(p => {
+      const tr = document.createElement("tr");
+
+      [p.name,p.year,p.studentId,p.className].forEach(value => {
+        const td = document.createElement("td");
+        td.textContent = value || "";
+        tr.appendChild(td);
+      });
+
+      const actions = document.createElement("td");
+      actions.innerHTML =
+        '<div class="actions">' +
+        '<button onclick="editPupil(' + JSON.stringify(p.id) + ')">Edit</button>' +
+        '<button class="danger" onclick="deletePupil(' + JSON.stringify(p.id) + ')">Delete</button>' +
+        '</div>';
+
+      tr.appendChild(actions);
+      body.appendChild(tr);
+    });
+  }
+
+  document.getElementById("pupilCount").textContent =
+    "Showing " + filtered.length + " of " + pupils.length + " pupils.";
+}
+
+function exportPupils() {
+  const rows = [
+    ["Name","Year Group","Student ID","Class"],
+    ...pupils.map(p => [p.name,p.year,p.studentId,p.className])
+  ];
+
+  downloadCSV(rows, "sen-academy-pupils.csv");
+}
+
+/* ------------------------------
+   BOOK CATALOGUE
+------------------------------ */
+
+document.getElementById("bookForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const book = {
+    id:makeId(),
+    title:document.getElementById("bookTitle").value.trim(),
+    author:document.getElementById("bookAuthor").value.trim(),
+    isbn:document.getElementById("bookIsbn").value.trim(),
+    category:document.getElementById("bookCategory").value.trim(),
+    copies:Math.max(1,Number(document.getElementById("bookCopies").value))
+  };
+
+  if (books.some(b => b.isbn.toLowerCase() === book.isbn.toLowerCase())) {
+    message("That book ID is already in the catalogue.");
+    return;
+  }
+
+  books.push(book);
+  this.reset();
+  document.getElementById("bookCopies").value = 1;
+  saveData();
+  message("Book added.");
+});
+
+function renderBooks() {
+  const search = document.getElementById("bookSearch").value.toLowerCase();
+
+  const filtered = books.filter(b =>
+    [b.title,b.author,b.isbn,b.category]
+      .some(value => String(value || "").toLowerCase().includes(search))
+  );
+
+  const body = document.getElementById("bookRows");
+  body.innerHTML = "";
+
+  if (!filtered.length) {
+    body.innerHTML = '<tr><td colspan="6" class="empty">No books found.</td></tr>';
+    return;
+  }
+
+  filtered.forEach(book => {
+    const borrowed = loans.filter(l => l.bookId === book.id).length;
+    const available = Math.max(0,book.copies - borrowed);
+
+    const tr = document.createElement("tr");
+
+    [book.title,book.author,book.isbn,book.category,available + " / " + book.copies]
+      .forEach(value => {
+        const td = document.createElement("td");
+        td.textContent = value || "";
+        tr.appendChild(td);
+      });
+
+    const actions = document.createElement("td");
+    const button = document.createElement("button");
+    button.className = "danger";
+    button.textContent = "Delete";
+    button.onclick = () => deleteBook(book.id);
+    actions.appendChild(button);
+    tr.appendChild(actions);
+
+    body.appendChild(tr);
+  });
+}
+
+function deleteBook(id) {
+  if (loans.some(l => l.bookId === id)) {
+    message("This book has an active loan and cannot be deleted yet.");
+    return;
+  }
+
+  if (!confirm("Delete this book?")) return;
+
+  books = books.filter(b => b.id !== id);
+  saveData();
+  message("Book deleted.");
+}
+
+/* ------------------------------
+   BORROWING AND RETURNS
+------------------------------ */
+
+function renderLoanOptions() {
+  const pupilSelect = document.getElementById("loanPupil");
+  const bookSelect = document.getElementById("loanBook");
+
+  pupilSelect.innerHTML = '<option value="">Choose a pupil</option>';
+  bookSelect.innerHTML = '<option value="">Choose a book</option>';
+
+  pupils.forEach(p => {
+    const option = document.createElement("option");
+    option.value = p.id;
+    option.textContent = p.name + " (" + p.className + ")";
+    pupilSelect.appendChild(option);
+  });
+
+  books.forEach(b => {
+    const borrowed = loans.filter(l => l.bookId === b.id).length;
+    if (borrowed < b.copies) {
+      const option = document.createElement("option");
+      option.value = b.id;
+      option.textContent = b.title + " — " + (b.copies - borrowed) + " available";
+      bookSelect.appendChild(option);
+    }
+  });
+}
+
+document.getElementById("loanForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const pupilId = document.getElementById("loanPupil").value;
+  const bookId = document.getElementById("loanBook").value;
+
+  const pupil = pupils.find(p => p.id === pupilId);
+  const book = books.find(b => b.id === bookId);
+
+  if (!pupil || !book) {
+    message("Please choose a pupil and a book.");
+    return;
+  }
+
+  const borrowed = loans.filter(l => l.bookId === bookId).length;
+
+  if (borrowed >= book.copies) {
+    message("There are no available copies of this book.");
+    return;
+  }
+
+  loans.push({
+    id:makeId(),
+    pupilId,
+    bookId,
+    date:new Date().toLocaleDateString()
+  });
+
+  saveData();
+  message("Book loan recorded.");
+});
+
+function returnBook(id) {
+  loans = loans.filter(l => l.id !== id);
+  saveData();
+  message("Book returned.");
+}
+
+function renderLoans() {
+  const body = document.getElementById("loanRows");
+  body.innerHTML = "";
+
+  if (!loans.length) {
+    body.innerHTML = '<tr><td colspan="4" class="empty">No current loans.</td></tr>';
+    return;
+  }
+
+  loans.forEach(loan => {
+    const pupil = pupils.find(p => p.id === loan.pupilId);
+    const book = books.find(b => b.id === loan.bookId);
+
+    const tr = document.createElement("tr");
+
+    [pupil ? pupil.name : "Unknown pupil",
+     book ? book.title : "Unknown book",
+     loan.date].forEach(value => {
+      const td = document.createElement("td");
+      td.textContent = value;
+      tr.appendChild(td);
+    });
+
+    const action = document.createElement("td");
+    const button = document.createElement("button");
+    button.className = "success";
+    button.textContent = "Return book";
+    button.onclick = () => returnBook(loan.id);
+    action.appendChild(button);
+    tr.appendChild(action);
+
+    body.appendChild(tr);
+  });
+}
+
+/* ------------------------------
+   DASHBOARD AND RENDERING
+------------------------------ */
+
+function renderDashboard() {
+  const borrowed = loans.length;
+  const totalCopies = books.reduce((sum,b) => sum + Number(b.copies || 0),0);
+
+  document.getElementById("totalPupils").textContent = pupils.length;
+  document.getElementById("totalBooks").textContent = totalCopies;
+  document.getElementById("totalLoans").textContent = borrowed;
+  document.getElementById("availableBooks").textContent =
+    Math.max(0,totalCopies - borrowed);
+}
 
 function renderAll() {
- document.getElementById("pupilCount").textContent=pupils.length;
- document.getElementById("bookCount").textContent=books.length;
- document.getElementById("loanCount").textContent=loans.filter(l=>l.status==="Borrowed").length;
- document.getElementById("approvalCount").textContent=approvals.length;
- renderPupils(); renderBooks(); renderLoans(); renderApprovals();
-}
-function renderPupils() {
- const q=(document.getElementById("pupilSearch")?.value||"").toLowerCase();
- const rows=pupils.filter(p=>(p.name+" "+p.id+" "+p.year+" "+p.className).toLowerCase().includes(q));
- document.getElementById("pupilRows").innerHTML=rows.map(p=>`
- <tr><td>${esc(p.id)}</td><td>${esc(p.name)}</td><td>${esc(p.year)}</td><td>${esc(p.className||"—")}</td>
- <td><button class="secondary" onclick="editPupil('${p.key}')">Edit</button>
- <button class="danger" onclick="deletePupil('${p.key}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="5" class="empty">No pupils found.</td></tr>';
-}
-function openPupil(p=null) {
- document.getElementById("pupilForm").reset();
- document.getElementById("pupilEditId").value=p?.key||"";
- document.getElementById("pupilModalTitle").textContent=p?"Edit pupil":"Add pupil";
- document.getElementById("pupilId").value=p?.id||nextId();
- document.getElementById("pupilName").value=p?.name||"";
- document.getElementById("pupilYear").innerHTML=years.map(y=>`<option ${p?.year===y?"selected":""}>${y}</option>`).join("");
- document.getElementById("pupilClass").value=p?.className||"";
- document.getElementById("pupilModal").classList.add("open");
-}
-function nextId() { return "SEN-"+String(Date.now()).slice(-7); }
-function editPupil(key) { const p=pupils.find(x=>x.key===key); if(p)openPupil(p); }
-function deletePupil(key) {
- if(!confirm("Delete this pupil record?"))return;
- pupils=pupils.filter(p=>p.key!==key); save();
-}
-document.getElementById("pupilForm").addEventListener("submit",e=>{
- e.preventDefault();
- const key=document.getElementById("pupilEditId").value;
- const id=document.getElementById("pupilId").value.trim();
- const name=document.getElementById("pupilName").value.trim();
- if(pupils.some(p=>p.id.toLowerCase()===id.toLowerCase()&&p.key!==key)){alert("That student ID is already in use.");return;}
- const p={key:key||crypto.randomUUID(),id,name,year:document.getElementById("pupilYear").value,className:document.getElementById("pupilClass").value};
- if(key)pupils=pupils.map(x=>x.key===key?p:x);else pupils.push(p);
- save();closeModal("pupilModal");
-});
-  
-function renderBooks() {
- const q=(document.getElementById("bookSearch")?.value||"").toLowerCase();
- const rows=books.filter(b=>(b.title+" "+b.author+" "+b.id).toLowerCase().includes(q));
- document.getElementById("bookRows").innerHTML=rows.map(b=>`
- <tr><td>${esc(b.id)}</td><td>${esc(b.title)}</td><td>${esc(b.author)}</td><td>${b.copies}</td>
- <td><button class="secondary" onclick="editBook('${b.key}')">Edit</button>
- <button class="danger" onclick="deleteBook('${b.key}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="5" class="empty">No books found.</td></tr>';
-}
-function openBook(b=null) {
- document.getElementById("bookForm").reset();
- document.getElementById("bookEditId").value=b?.key||"";
- document.getElementById("bookModalTitle").textContent=b?"Edit book":"Add book";
- document.getElementById("bookId").value=b?.id||"BOOK-"+String(Date.now()).slice(-6);
- document.getElementById("bookTitle").value=b?.title||"";
- document.getElementById("bookAuthor").value=b?.author||"";
- document.getElementById("bookCopies").value=b?.copies||1;
- document.getElementById("bookModal").classList.add("open");
-}
-function editBook(key) { const b=books.find(x=>x.key===key);if(b)openBook(b); }
-function deleteBook(key) {
- if(!confirm("Delete this book?"))return;
- books=books.filter(b=>b.key!==key);save();
-}
-document.getElementById("bookForm").addEventListener("submit",e=>{
- e.preventDefault();
- const key=document.getElementById("bookEditId").value;
- const b={key:key||crypto.randomUUID(),id:document.getElementById("bookId").value.trim(),title:document.getElementById("bookTitle").value.trim(),author:document.getElementById("bookAuthor").value.trim(),copies:Number(document.getElementById("bookCopies").value)};
- if(key)books=books.map(x=>x.key===key?b:x);else books.push(b);
- save();closeModal("bookModal");
-});
-
-function openLoan() {
- if(!pupils.length||!books.length){alert("Add at least one pupil and one book first.");return;}
- document.getElementById("loanPupil").innerHTML=pupils.map(p=>`<option value="${p.key}">${esc(p.name)} (${esc(p.id)})</option>`).join("");
- document.getElementById("loanBook").innerHTML=books.map(b=>`<option value="${b.key}">${esc(b.title)} (${esc(b.id)})</option>`).join("");
- document.getElementById("loanModal").classList.add("open");
-}
-document.getElementById("loanForm").addEventListener("submit",e=>{
- e.preventDefault();
- approvals.push({key:crypto.randomUUID(),pupilKey:document.getElementById("loanPupil").value,bookKey:document.getElementById("loanBook").value,date:new Date().toLocaleDateString(),status:"Pending"});
- save();closeModal("loanModal");
-});
-function renderApprovals() {
- document.getElementById("approvalRows").innerHTML=approvals.map(a=>{
- const p=pupils.find(x=>x.key===a.pupilKey),b=books.find(x=>x.key===a.bookKey);
- return `<tr><td>${esc(p?.name||"Unknown pupil")}</td><td>${esc(b?.title||"Unknown book")}</td><td>${a.date}</td>
- <td><button class="primary" onclick="approve('${a.key}')">Approve</button>
- <button class="danger" onclick="reject('${a.key}')">Reject</button></td></tr>`;
- }).join("")||'<tr><td colspan="4" class="empty">No pending approvals.</td></tr>';
-}
-function approve(key) {
- const a=approvals.find(x=>x.key===key);if(!a)return;
- const b=books.find(x=>x.key===a.bookKey);
- if(!b){alert("Book no longer exists.");return;}
- const active=loans.filter(l=>l.bookKey===b.key&&l.status==="Borrowed").length;
- if(active>=b.copies){alert("No copies available.");return;}
- loans.push({...a,status:"Borrowed"});
- approvals=approvals.filter(x=>x.key!==key);save();
-}
-function reject(key) { approvals=approvals.filter(x=>x.key!==key);save(); }
-function renderLoans() {
- document.getElementById("loanRows").innerHTML=loans.map(l=>{
- const p=pupils.find(x=>x.key===l.pupilKey),b=books.find(x=>x.key===l.bookKey);
- return `<tr><td>${esc(p?.name||"Unknown pupil")}</td><td>${esc(b?.title||"Unknown book")}</td><td>${l.date}</td><td><span class="tag">${l.status}</span></td>
- <td>${l.status==="Borrowed"?`<button class="secondary" onclick="returnBook('${l.key}')">Return book</button>`:"Returned"}</td></tr>`;
- }).join("")||'<tr><td colspan="5" class="empty">No loans recorded.</td></tr>';
-}
-function returnBook(key) {
- const l=loans.find(x=>x.key===key);if(l){l.status="Returned";l.returnDate=new Date().toLocaleDateString();save();}
+  renderDashboard();
+  renderPupils();
+  renderBooks();
+  renderLoanOptions();
+  renderLoans();
 }
 
-function esc(value) {
- return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function download(filename,content,type="text/csv") {
- const a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob([content],{type}));
- a.download=filename;a.click();URL.revokeObjectURL(a.href);
-}
-function csvCell(v) { return '"'+String(v??"").replace(/"/g,'""')+'"'; }
-function exportPupils() {
- download("sen-pupils.csv",[["Student ID","Name","Year Group","Class"],...pupils.map(p=>[p.id,p.name,p.year,p.className])].map(r=>r.map(csvCell).join(",")).join("\n"));
-}
-function exportBooks() {
- download("sen-books.csv",[["Book ID","Title","Author","Copies"],...books.map(b=>[b.id,b.title,b.author,b.copies])].map(r=>r.map(csvCell).join(",")).join("\n"));
-}
-function backupData() {
- download("sen-academy-backup.json",JSON.stringify({pupils,books,loans,approvals},null,2),"application/json");
-}
-function parseCSV(text) {
- const rows=[];let row=[],field="",quoted=false;
- for(let i=0;i<text.length;i++){
-  const c=text[i],n=text[i+1];
-  if(c==='"'&&quoted&&n==='"'){field+='"';i++;}
-  else if(c==='"'){quoted=!quoted;}
-  else if(c===","&&!quoted){row.push(field);field="";}
-  else if((c==="\n"||c==="\r")&&!quoted){
-   if(c==="\r"&&n==="\n")i++;
-   row.push(field);rows.push(row);row=[];field="";
-  } else field+=c;
- }
- row.push(field);if(row.some(x=>x.trim()))rows.push(row);
- return rows;
-}
-function importPupils(event) {
- const file=event.target.files[0];if(!file)return;
- const reader=new FileReader();
- reader.onload=()=>{
-  const rows=parseCSV(reader.result);
-  let added=0,skipped=0;
-  rows.forEach((r,i)=>{
-   if(i===0&&/name/i.test(r[0]||""))return;
-   const name=(r[0]||"").trim(),year=(r[1]||"").trim();
-   if(!name||!years.includes(year)){skipped++;return;}
-   const id=(r[2]||"").trim()||nextId();
-   if(pupils.some(p=>p.id.toLowerCase()===id.toLowerCase())){skipped++;return;}
-   pupils.push({key:crypto.randomUUID(),id,name,year,className:(r[3]||"").trim()});
-   added++;
+/* ------------------------------
+   EXPORT AND BACKUP
+------------------------------ */
+
+function downloadCSV(rows, filename) {
+  const csv = rows.map(row =>
+    row.map(value => {
+      const text = String(value ?? "");
+      return '"' + text.replace(/"/g,'""') + '"';
+    }).join(",")
+  ).join("\r\n");
+
+  const blob = new Blob(["\uFEFF" + csv], {
+    type:"text/csv;charset=utf-8;"
   });
-  save();alert(added+" pupils imported. "+skipped+" rows skipped.");
-  event.target.value="";
- };
- reader.readAsText(file);
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
 }
+
+function downloadBackup() {
+  const backup = {
+    pupils,
+    books,
+    loans,
+    exported:new Date().toISOString()
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(backup,null,2)],
+    {type:"application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "sen-academy-library-backup.json";
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ------------------------------
+   START THE SYSTEM
+------------------------------ */
+
 renderAll();
+
 </script>
 </body>
 </html>
