@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,766 +6,1007 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SEN Academy Library</title>
 <style>
-:root {
- --purple:#7965aa;
- --light:#eee9fa;
- --pink:#fce8f0;
- --green:#e5f3eb;
- --blue:#e8f0fc;
- --bg:#faf9fd;
- --ink:#353247;
- --muted:#777386;
- --border:#e9e6ef;
+:root{
+  --purple:#7655a5;
+  --light-purple:#eee7f7;
+  --pink:#f8e5ee;
+  --green:#e4f1e6;
+  --blue:#e5eef8;
+  --ink:#30283a;
+  --muted:#746b7c;
+  --white:#fff;
+  --border:#e5deeb;
+  --red:#b94b55;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
- font-family:Arial,Helvetica,sans-serif}
-header{background:white;padding:18px 4%;display:flex;
- justify-content:space-between;align-items:center;flex-wrap:wrap;
- border-bottom:1px solid var(--border);gap:12px}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{font-size:30px;background:var(--light);padding:12px;
- border-radius:15px}
-h1{font-size:22px;margin:0}
-header p{margin:4px 0;color:var(--muted);font-size:13px}
-button,.filebutton{border:0;border-radius:10px;padding:11px 14px;
- background:var(--light);color:var(--ink);font-weight:bold;
- cursor:pointer}
-button:hover,.filebutton:hover{filter:brightness(.97)}
-button.primary{background:var(--purple);color:white}
-button.danger{background:#fbe8ed;color:#a33d58}
-button.small{padding:7px 10px;font-size:12px}
-button:disabled{opacity:.4;cursor:not-allowed}
-.container{max-width:1250px;margin:auto;padding:20px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-nav button.active{background:var(--purple);color:white}
-.panel{background:white;border:1px solid var(--border);
- border-radius:16px;padding:20px;margin-bottom:18px;
- box-shadow:0 5px 20px #34264d08}
-h2{font-size:19px;margin:0 0 16px}
-h3{font-size:16px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
- margin-bottom:18px}
-.stat{padding:18px;border-radius:14px;background:var(--light)}
-.stat:nth-child(2){background:var(--pink)}
-.stat:nth-child(3){background:var(--green)}
-.stat:nth-child(4){background:var(--blue)}
-.stat strong{display:block;font-size:27px}
-.stat span{font-size:13px;color:var(--muted)}
-.row{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
-.field{flex:1;min-width:150px;margin-bottom:12px}
-label{display:block;font-size:13px;font-weight:bold;
- color:var(--muted);margin-bottom:5px}
-input,select,textarea{width:100%;padding:11px;
- border:1px solid var(--border);border-radius:9px;
- font:inherit;background:white;color:var(--ink)}
-textarea{min-height:75px}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{text-align:left;padding:12px 9px;
- border-bottom:1px solid var(--border);font-size:13px}
-th{color:var(--muted);font-size:11px;text-transform:uppercase}
-.tablewrap{overflow-x:auto}
-.pill{background:var(--green);padding:5px 9px;
- border-radius:20px;font-size:11px;font-weight:bold}
-.pill.out{background:var(--pink)}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f8f6fb;
+  color:var(--ink);
+}
+header{
+  background:linear-gradient(110deg,#7655a5,#a982bd);
+  color:white;
+  padding:22px;
+}
+header h1{margin:0 0 6px}
+header p{margin:0;opacity:.9}
+.layout{
+  display:grid;
+  grid-template-columns:220px 1fr;
+  min-height:calc(100vh - 90px);
+}
+nav{
+  background:white;
+  padding:18px 12px;
+  border-right:1px solid var(--border);
+}
+nav button{
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:13px;
+  margin-bottom:7px;
+  border:0;
+  background:transparent;
+  border-radius:9px;
+  color:var(--ink);
+  cursor:pointer;
+  font-size:14px;
+}
+nav button.active,nav button:hover{
+  background:var(--light-purple);
+  color:var(--purple);
+}
+main{padding:24px;min-width:0}
+.page{display:none}
+.page.active{display:block}
+h2{margin-top:0}
+h3{margin-top:0}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:14px;
+  margin-bottom:22px;
+}
+.stat{
+  padding:19px;
+  border-radius:13px;
+  background:white;
+  border:1px solid var(--border);
+}
+.stat strong{
+  display:block;
+  font-size:29px;
+  margin-top:8px;
+  color:var(--purple);
+}
+.panel{
+  background:white;
+  padding:19px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  margin-bottom:18px;
+}
+input,select,textarea{
+  width:100%;
+  padding:10px;
+  border:1px solid #d9d0e2;
+  border-radius:8px;
+  font:inherit;
+  background:white;
+  color:var(--ink);
+}
+label{
+  display:block;
+  font-weight:bold;
+  font-size:13px;
+  margin-bottom:5px;
+}
+.field{margin-bottom:12px}
+.grid-form{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:12px;
+}
+button,.button{
+  border:0;
+  border-radius:8px;
+  padding:10px 14px;
+  cursor:pointer;
+  font-weight:bold;
+  background:var(--purple);
+  color:white;
+  font-size:13px;
+}
+button.secondary{background:var(--light-purple);color:var(--purple)}
+button.danger{background:#f8e5e5;color:#a33c45}
+button.green{background:#e3f1e6;color:#326c42}
+button.small{padding:7px 9px;margin:2px}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+}
+th,td{
+  padding:11px 9px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+  vertical-align:middle;
+}
+th{background:#f6f2fa}
+.table-wrap{overflow-x:auto}
+.tag{
+  display:inline-block;
+  padding:4px 8px;
+  background:var(--green);
+  border-radius:20px;
+  font-size:11px;
+}
+.tag.out{background:var(--pink)}
 .muted{color:var(--muted);font-size:13px}
-.empty{text-align:center;padding:30px;color:var(--muted)}
-.actions{display:flex;gap:6px;flex-wrap:wrap}
-.notice{padding:12px;border-radius:10px;background:var(--light);
- margin:10px 0;font-size:13px}
+.toolbar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:14px;
+}
+.toolbar input,.toolbar select{max-width:240px}
+.notice{
+  padding:12px;
+  background:var(--blue);
+  border-radius:9px;
+  margin-bottom:14px;
+  font-size:13px;
+}
+.empty{padding:25px;text-align:center;color:var(--muted)}
 .hidden{display:none!important}
-.modal{position:fixed;inset:0;background:#211c3477;
- display:grid;place-items:center;padding:15px;z-index:10}
-.dialog{background:white;padding:22px;border-radius:17px;
- width:min(580px,100%);max-height:90vh;overflow:auto}
-.dialog h2{margin-bottom:16px}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.wide{grid-column:1/-1}
-.filebutton{display:inline-block}
-.filebutton input{display:none}
-footer{text-align:center;padding:20px;color:var(--muted);
- font-size:12px}
-@media(max-width:650px){
- .stats{grid-template-columns:repeat(2,1fr)}
- .container{padding:12px}
- .panel{padding:14px}
- .formgrid{grid-template-columns:1fr}
- .wide{grid-column:auto}
+footer{
+  padding:15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+@media(max-width:750px){
+  .layout{grid-template-columns:1fr}
+  nav{
+    display:flex;
+    overflow-x:auto;
+    border-right:0;
+    border-bottom:1px solid var(--border);
+    padding:8px;
+  }
+  nav button{white-space:nowrap;width:auto;margin:0 4px}
+  main{padding:14px}
 }
 </style>
 </head>
 <body>
 
 <header>
- <div class="brand">
-  <div class="logo">📚</div>
-  <div>
-   <h1>SEN Academy Library</h1>
-   <p>Read • Learn • Grow</p>
-  </div>
- </div>
- <div class="actions">
-  <span class="muted" id="roleLabel">Staff access</span>
-  <button id="staffRole">Staff</button>
-  <button id="pupilRole">Pupil</button>
-  <button id="adminRole">Admin</button>
- </div>
+  <h1>📚 SEN Academy Library</h1>
+  <p>Reading, learning and growing together</p>
 </header>
 
-<div class="container">
- <nav id="navigation">
-  <button class="active" data-page="home">Overview</button>
-  <button data-page="books">Book catalogue</button>
-  <button data-page="loans">Borrow / return</button>
-  <button data-page="pupils">Pupil register</button>
-  <button data-page="folders">Reading folders</button>
-  <button data-page="backup">Backups</button>
- </nav>
+<div class="layout">
+<nav id="navigation">
+  <button class="active" data-page="dashboard">🏠 Dashboard</button>
+  <button data-page="books">📚 Book catalogue</button>
+  <button data-page="pupils">👧 Pupil registry</button>
+  <button data-page="loans">🔄 Borrowing & returns</button>
+  <button data-page="folders">📁 Reading folders</button>
+  <button data-page="backup">💾 Backups</button>
+  <button data-page="settings">⚙️ Settings</button>
+</nav>
 
- <main>
-  <section id="home" class="page">
-   <div class="stats">
-    <div class="stat"><strong id="totalBooks">0</strong><span>Book copies</span></div>
-    <div class="stat"><strong id="availableBooks">0</strong><span>Available</span></div>
-    <div class="stat"><strong id="totalLoans">0</strong><span>Currently borrowed</span></div>
-    <div class="stat"><strong id="totalPupils">0</strong><span>Registered pupils</span></div>
-   </div>
-   <div class="panel">
-    <h2>Welcome to the SEN Academy Library 💜</h2>
-    <p>Find books, manage reading folders and keep track of borrowing.</p>
+<main>
+
+<section id="dashboard" class="page active">
+  <h2>Library dashboard</h2>
+  <div class="cards">
+    <div class="stat">Registered pupils<strong id="statPupils">0</strong></div>
+    <div class="stat">Book copies<strong id="statBooks">0</strong></div>
+    <div class="stat">Available copies<strong id="statAvailable">0</strong></div>
+    <div class="stat">Books on loan<strong id="statLoans">0</strong></div>
+    <div class="stat">Reading folders<strong id="statFolders">0</strong></div>
+  </div>
+  <div class="panel">
+    <h3>Recent borrowing</h3>
+    <div id="recentLoans"></div>
+  </div>
+  <div class="notice">
+    Remember to download a backup regularly. This version saves data in this browser on this device.
+  </div>
+</section>
+
+<section id="books" class="page">
+  <h2>Book catalogue</h2>
+  <div class="panel">
+    <h3>Add a book</h3>
+    <div class="grid-form">
+      <div class="field"><label>Book title *</label><input id="bookTitle"></div>
+      <div class="field"><label>Author</label><input id="bookAuthor"></div>
+      <div class="field"><label>Genre</label><input id="bookGenre"></div>
+      <div class="field"><label>ISBN</label><input id="bookISBN"></div>
+      <div class="field"><label>Number of copies</label><input id="bookCopies" type="number" min="1" value="1"></div>
+      <div class="field"><label>Reading level</label><input id="bookLevel"></div>
+    </div>
+    <button onclick="addBook()">Add book copies</button>
+  </div>
+
+  <div class="panel">
+    <h3>Import books from CSV</h3>
+    <p class="muted">Accepted headings include title, book title, author, genre, ISBN, copies and reading level.</p>
+    <input type="file" id="bookFile" accept=".csv,text/csv">
     <div class="actions">
-     <button class="primary" data-goto="books">Browse books</button>
-     <button data-goto="loans">Borrow a book</button>
-     <button data-goto="pupils">View pupil register</button>
+      <button class="secondary" onclick="downloadBookTemplate()">Download book CSV template</button>
     </div>
-   </div>
-   <div class="panel">
-    <h2>Recent library activity</h2>
-    <div id="recentActivity" class="empty">No activity yet.</div>
-   </div>
-  </section>
+    <p id="bookImportResult" class="muted"></p>
+  </div>
 
-  <section id="books" class="page hidden">
-   <div class="panel">
-    <div class="row">
-     <h2 style="flex:1">📚 Book catalogue</h2>
-     <button class="primary adminOnly" data-action="addBook">＋ Add book</button>
-     <label class="filebutton adminOnly">Import books CSV
-      <input type="file" id="bookCSV" accept=".csv">
-     </label>
-     <button class="adminOnly" data-action="bookTemplate">CSV template</button>
+  <div class="panel">
+    <div class="toolbar">
+      <input id="bookSearch" placeholder="Search books..." oninput="renderBooks()">
+      <select id="bookGenreFilter" onchange="renderBooks()"><option value="">All genres</option></select>
+      <select id="bookStatusFilter" onchange="renderBooks()">
+        <option value="">All statuses</option>
+        <option value="available">Available</option>
+        <option value="loaned">On loan</option>
+      </select>
     </div>
-    <div class="row">
-     <div class="field">
-      <label>Search books</label>
-      <input id="bookSearch" placeholder="Search title, author, genre or code...">
-     </div>
-     <div class="field">
-      <label>Filter by genre</label>
-      <select id="genreSearch"><option value="">All genres</option></select>
-     </div>
-    </div>
-    <div id="bookResults" class="tablewrap"></div>
-   </div>
-  </section>
+    <div class="table-wrap" id="bookTable"></div>
+  </div>
+</section>
 
-  <section id="loans" class="page hidden">
-   <div class="panel">
-    <h2>📖 Borrow a book</h2>
-    <div class="row">
-     <div class="field">
-      <label>Pupil ID</label>
-      <input id="borrowPupil" placeholder="Enter pupil ID">
-     </div>
-     <div class="field">
-      <label>Book copy code</label>
-      <input id="borrowCode" placeholder="Enter book code">
-     </div>
-     <button class="primary" data-action="borrow">Confirm borrowing</button>
+<section id="pupils" class="page">
+  <h2>Pupil registry</h2>
+  <div class="panel">
+    <h3>Add a pupil</h3>
+    <div class="grid-form">
+      <div class="field"><label>Pupil name *</label><input id="pupilName"></div>
+      <div class="field"><label>Class / year group</label><input id="pupilClass"></div>
     </div>
-    <div id="borrowMessage" class="notice hidden"></div>
-   </div>
-   <div class="panel">
-    <h2>↩️ Return a book</h2>
-    <div class="row">
-     <div class="field">
-      <label>Book copy code</label>
-      <input id="returnCode" placeholder="Enter book code">
-     </div>
-     <button class="primary" data-action="return">Confirm return</button>
-    </div>
-    <div id="returnMessage" class="notice hidden"></div>
-   </div>
-   <div class="panel">
-    <h2>Current loans</h2>
-    <div id="loanResults" class="tablewrap"></div>
-   </div>
-   <div class="panel">
-    <h2>Loan history</h2>
-    <div id="historyResults" class="tablewrap"></div>
-   </div>
-  </section>
-
-  <section id="pupils" class="page hidden">
-   <div class="panel">
-    <div class="row">
-     <h2 style="flex:1">🪪 Pupil register</h2>
-     <button class="primary adminOnly" data-action="addPupil">＋ Add pupil</button>
-     <label class="filebutton adminOnly">Import pupils CSV
-      <input type="file" id="pupilCSV" accept=".csv">
-     </label>
-    </div>
-    <div class="field">
-     <label>Search pupils</label>
-     <input id="pupilSearch" placeholder="Search name, year or ID...">
-    </div>
-    <div id="pupilResults" class="tablewrap"></div>
-   </div>
-  </section>
-
-  <section id="folders" class="page hidden">
-   <div class="panel">
-    <div class="row">
-     <h2 style="flex:1">📁 Reading folders</h2>
-     <button class="primary adminOnly" data-action="addFolder">＋ Add folder</button>
-    </div>
-    <p class="muted">Keep track of folder names, pupil IDs and support slots.</p>
-    <div id="folderResults" class="tablewrap"></div>
-   </div>
-  </section>
-
-  <section id="backup" class="page hidden">
-   <div class="panel">
-    <h2>💾 Library backups</h2>
-    <p>Download a backup of the library data or restore a previous backup.</p>
+    <button onclick="addPupil()">Add pupil</button>
+  </div>
+  <div class="panel">
+    <h3>Import pupils from CSV</h3>
+    <p class="muted">Accepted headings include name, pupil name, class, year and year group. IDs are generated automatically.</p>
+    <input type="file" id="pupilFile" accept=".csv,text/csv">
     <div class="actions">
-     <button class="primary" data-action="export">Download backup</button>
-     <label class="filebutton adminOnly">Restore backup
-      <input type="file" id="restoreFile" accept=".json">
-     </label>
+      <button class="secondary" onclick="downloadPupilTemplate()">Download pupil CSV template</button>
     </div>
-    <div class="notice">Important: browser storage is local to this device. A backup should be downloaded regularly. Restoring a backup replaces the current library data.</div>
+    <p id="pupilImportResult" class="muted"></p>
+  </div>
+  <div class="panel">
+    <div class="toolbar">
+      <input id="pupilSearch" placeholder="Search pupils..." oninput="renderPupils()">
+      <select id="pupilClassFilter" onchange="renderPupils()"><option value="">All classes</option></select>
+    </div>
+    <div class="table-wrap" id="pupilTable"></div>
+  </div>
+</section>
+
+<section id="loans" class="page">
+  <h2>Borrowing and returns</h2>
+  <div class="panel">
+    <h3>Borrow a book</h3>
+    <div class="grid-form">
+      <div class="field"><label>Pupil</label><select id="loanPupil"></select></div>
+      <div class="field"><label>Available book copy</label><select id="loanBook"></select></div>
+    </div>
+    <button onclick="borrowBook()">Record borrowing</button>
+  </div>
+  <div class="panel">
+    <h3>Current loans</h3>
+    <div class="table-wrap" id="currentLoans"></div>
+  </div>
+  <div class="panel">
+    <h3>Loan history</h3>
+    <div class="table-wrap" id="loanHistory"></div>
+  </div>
+</section>
+
+<section id="folders" class="page">
+  <h2>Reading folders</h2>
+  <div class="panel">
+    <h3>Create a reading folder</h3>
+    <div class="grid-form">
+      <div class="field"><label>Pupil</label><select id="folderPupil"></select></div>
+      <div class="field"><label>Folder name</label><input id="folderName" placeholder="e.g. Independent reading"></div>
+      <div class="field"><label>Target</label><input id="folderTarget" placeholder="e.g. Read three times a week"></div>
+    </div>
+    <button onclick="addFolder()">Create folder</button>
+  </div>
+  <div class="panel">
+    <div id="folderList"></div>
+  </div>
+</section>
+
+<section id="backup" class="page">
+  <h2>Backups and data</h2>
+  <div class="panel">
+    <h3>Download backup</h3>
+    <p class="muted">Save a copy of your pupil records, books, loans and reading folders.</p>
+    <button onclick="downloadBackup()">Download full backup</button>
+  </div>
+  <div class="panel">
+    <h3>Restore backup</h3>
+    <p class="muted">Restoring replaces the current browser data. Download a backup first.</p>
+    <input type="file" id="restoreFile" accept=".json,application/json">
+    <button onclick="restoreBackup()">Restore selected backup</button>
+  </div>
+  <div class="panel">
+    <h3>Export lists</h3>
+    <div class="actions">
+      <button class="secondary" onclick="exportPupils()">Export pupils CSV</button>
+      <button class="secondary" onclick="exportBooks()">Export books CSV</button>
+      <button class="secondary" onclick="exportLoans()">Export loans CSV</button>
+    </div>
+  </div>
+</section>
+
+<section id="settings" class="page">
+  <h2>Settings</h2>
+  <div class="panel">
+    <h3>Administrator access</h3>
+    <p class="muted">Demo administrator PIN: 2468. This is not secure authentication.</p>
+    <div class="field"><label>Administrator PIN</label><input id="adminPin" type="password"></div>
+    <button onclick="unlockAdmin()">Unlock admin tools</button>
+    <p id="adminStatus" class="muted">Admin tools are locked.</p>
+  </div>
+  <div class="panel">
     <h3>Storage information</h3>
-    <p class="muted" id="storageInfo"></p>
-   </div>
-  </section>
- </main>
- <footer>SEN Academy Library · Version 2.0</footer>
-</div>
+    <p>This website uses local browser storage. It does not synchronise automatically between staff devices.</p>
+    <button class="danger" onclick="clearAllData()">Delete all library data</button>
+    <p class="muted">This action is permanent in this browser. Only use it if you deliberately want to start again.</p>
+  </div>
+</section>
 
-<div id="modal" class="modal hidden">
- <div class="dialog">
-  <div id="modalContent"></div>
- </div>
+</main>
 </div>
+<footer>SEN Academy Library · Keep reading, keep growing</footer>
 
 <script>
 "use strict";
 
-/* DATA */
-const KEYS={
- books:"senacademy_books_v2",
- pupils:"senacademy_pupils_v2",
- loans:"senacademy_loans_v2",
- folders:"senacademy_folders_v2"
-};
+const STORAGE_KEY = "senAcademyLibrary_v3";
 
-function read(key){
- try{
-  const value=JSON.parse(localStorage.getItem(key)||"[]");
-  return Array.isArray(value)?value:[];
- }catch(e){return [];}
+let books = [];
+let pupils = [];
+let loans = [];
+let folders = [];
+let adminUnlocked = false;
+
+function loadData(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    books = Array.isArray(saved.books) ? saved.books : [];
+    pupils = Array.isArray(saved.pupils) ? saved.pupils : [];
+    loans = Array.isArray(saved.loans) ? saved.loans : [];
+    folders = Array.isArray(saved.folders) ? saved.folders : [];
+  }catch(error){
+    alert("Saved data could not be loaded. Please do not clear your browser data.");
+  }
 }
-
-let books=read(KEYS.books);
-let pupils=read(KEYS.pupils);
-let loans=read(KEYS.loans);
-let folders=read(KEYS.folders);
-let role="staff";
-let adminUnlocked=false;
 
 function persist(){
- try{
-  localStorage.setItem(KEYS.books,JSON.stringify(books));
-  localStorage.setItem(KEYS.pupils,JSON.stringify(pupils));
-  localStorage.setItem(KEYS.loans,JSON.stringify(loans));
-  localStorage.setItem(KEYS.folders,JSON.stringify(folders));
+  localStorage.setItem(STORAGE_KEY,JSON.stringify({
+    books,pupils,loans,folders
+  }));
   renderAll();
- }catch(e){
-  alert("The browser could not save the data. Download a backup and check available storage.");
- }
 }
 
-function esc(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+function uid(prefix){
+  return prefix + "-" + Date.now().toString(36).toUpperCase() +
+    "-" + Math.random().toString(36).slice(2,7).toUpperCase();
 }
 
-function newID(prefix){
- return prefix+"-"+Math.random().toString(36).slice(2,8).toUpperCase();
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  }[c]));
 }
 
-function today(){
- return new Date().toLocaleDateString("en-GB");
-}
-
-function activeLoan(code){
- return loans.find(l=>l.code.toLowerCase()===code.toLowerCase()&&!l.returned);
-}
-
-/* NAVIGATION */
 function showPage(page){
- if(page==="backup"&&role==="pupil")return;
- document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
- document.getElementById(page).classList.remove("hidden");
- document.querySelectorAll("nav button").forEach(b=>
-  b.classList.toggle("active",b.dataset.page===page));
- renderAll();
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+  document.querySelector('nav button[data-page="'+page+'"]').classList.add("active");
+  renderAll();
 }
 
 document.getElementById("navigation").addEventListener("click",e=>{
- const b=e.target.closest("[data-page]");
- if(b)showPage(b.dataset.page);
+  const button=e.target.closest("button[data-page]");
+  if(button) showPage(button.dataset.page);
 });
 
-document.addEventListener("click",e=>{
- const goto=e.target.closest("[data-goto]");
- if(goto)showPage(goto.dataset.goto);
-});
+/* CSV READER - supports quoted commas and multiline fields */
+function parseCSV(text){
+  const result=[];
+  let row=[],cell="",quoted=false;
+  text=String(text).replace(/^\uFEFF/,"");
 
-function setRole(next){
- role=next;
- document.getElementById("roleLabel").textContent=
-  next==="admin"?"Administrator access":next==="pupil"?"Pupil view":"Staff access";
+  for(let i=0;i<text.length;i++){
+    const char=text[i],next=text[i+1];
 
- document.getElementById("navigation").classList.toggle("hidden",false);
- document.querySelectorAll(".adminOnly").forEach(el=>
-  el.classList.toggle("hidden",role!=="admin"));
- document.getElementById("staffRole").classList.toggle("primary",role==="staff");
- document.getElementById("pupilRole").classList.toggle("primary",role==="pupil");
- document.getElementById("adminRole").classList.toggle("primary",role==="admin");
+    if(char === '"'){
+      if(quoted && next === '"'){
+        cell+='"';
+        i++;
+      }else{
+        quoted=!quoted;
+      }
+    }else if(char==="," && !quoted){
+      row.push(cell);
+      cell="";
+    }else if((char==="\n" || char==="\r") && !quoted){
+      if(char==="\r" && next==="\n") i++;
+      row.push(cell);
+      result.push(row);
+      row=[];
+      cell="";
+    }else{
+      cell+=char;
+    }
+  }
 
- if(role==="pupil")showPage("books");
- renderAll();
+  row.push(cell);
+  result.push(row);
+
+  return result.filter(r=>r.some(v=>String(v).trim()!==""));
 }
 
-document.getElementById("staffRole").onclick=()=>setRole("staff");
-document.getElementById("pupilRole").onclick=()=>setRole("pupil");
-document.getElementById("adminRole").onclick=()=>{
- if(adminUnlocked){setRole("admin");return;}
- const pin=prompt("Enter administrator PIN:");
- if(pin==="2468"){
-  adminUnlocked=true;
-  setRole("admin");
- }else if(pin!==null){
-  alert("Incorrect PIN.");
- }
-};
+function normaliseHeader(value){
+  return String(value||"")
+    .replace(/^\uFEFF/,"")
+    .trim().toLowerCase()
+    .replace(/[^a-z0-9]/g,"");
+}
 
-/* MODALS */
-const modal=document.getElementById("modal");
-function openModal(content){
- document.getElementById("modalContent").innerHTML=content;
- modal.classList.remove("hidden");
+function csvValue(row,headers,names){
+  for(const name of names){
+    const index=headers.indexOf(normaliseHeader(name));
+    if(index!==-1) return String(row[index]||"").trim();
+  }
+  return "";
 }
-function closeModal(){
- modal.classList.add("hidden");
+
+function makeCopyCode(title){
+  const base=title.toUpperCase()
+    .replace(/[^A-Z0-9]+/g,"-")
+    .replace(/^-|-$/g,"").slice(0,18)||"BOOK";
+
+  let number=1,code;
+  do{
+    code="BOOK-"+base+"-"+String(number).padStart(3,"0");
+    number++;
+  }while(books.some(b=>b.code===code));
+
+  return code;
 }
-modal.addEventListener("click",e=>{
- if(e.target===modal)closeModal();
-});
 
 /* BOOKS */
-function isAvailable(book){
- return !activeLoan(book.code);
+function addBook(){
+  const title=document.getElementById("bookTitle").value.trim();
+  const author=document.getElementById("bookAuthor").value.trim();
+  const genre=document.getElementById("bookGenre").value.trim()||"Uncategorised";
+  const isbn=document.getElementById("bookISBN").value.trim();
+  const level=document.getElementById("bookLevel").value.trim();
+  const copies=Math.max(1,Math.min(500,parseInt(document.getElementById("bookCopies").value)||1));
+
+  if(!title){alert("Please enter a book title.");return;}
+
+  for(let i=0;i<copies;i++){
+    books.push({
+      id:uid("B"),title,author,genre,isbn,readingLevel:level,
+      code:makeCopyCode(title),loaned:false
+    });
+  }
+
+  document.getElementById("bookTitle").value="";
+  document.getElementById("bookAuthor").value="";
+  document.getElementById("bookGenre").value="";
+  document.getElementById("bookISBN").value="";
+  document.getElementById("bookLevel").value="";
+  document.getElementById("bookCopies").value="1";
+
+  persist();
+  alert(copies+" individual book copies added.");
 }
+
+function importBooks(file){
+  const reader=new FileReader();
+  reader.onerror=()=>alert("Could not read the book CSV.");
+
+  reader.onload=()=>{
+    try{
+      const rows=parseCSV(reader.result);
+      if(!rows.length) throw new Error("The CSV is empty.");
+
+      const headers=rows.shift().map(normaliseHeader);
+      const titleIndex=headers.findIndex(h=>
+        ["title","booktitle","book","name"].includes(h)
+      );
+
+      if(titleIndex===-1){
+        throw new Error("No title column found. Use title or book title.");
+      }
+
+      let added=0,skipped=0;
+
+      rows.forEach(row=>{
+        const title=csvValue(row,headers,["title","book title","book","name"]);
+        if(!title){skipped++;return;}
+
+        const author=csvValue(row,headers,["author","writer"]);
+        const genre=csvValue(row,headers,["genre","category"])||"Uncategorised";
+        const isbn=csvValue(row,headers,["isbn","isbn number"]);
+        const level=csvValue(row,headers,["readinglevel","reading level","level"]);
+        const copiesText=csvValue(row,headers,["copies","quantity","number of copies","stock"]);
+        const copies=Math.max(1,Math.min(500,parseInt(copiesText)||1));
+
+        const existing=books.filter(b=>
+          String(b.title).trim().toLowerCase()===title.toLowerCase() &&
+          String(b.author||"").trim().toLowerCase()===author.toLowerCase() &&
+          String(b.isbn||"").trim().toLowerCase()===isbn.toLowerCase()
+        );
+
+        const missing=Math.max(0,copies-existing.length);
+
+        if(!missing){skipped++;return;}
+
+        for(let i=0;i<missing;i++){
+          books.push({
+            id:uid("B"),title,author,genre,isbn,
+            readingLevel:level,
+            code:makeCopyCode(title),
+            loaned:false
+          });
+          added++;
+        }
+      });
+
+      persist();
+      document.getElementById("bookImportResult").textContent=
+        "Import complete: "+added+" copies added; "+skipped+" rows skipped or already imported.";
+      alert("Book import complete!\n"+added+" copies added.\n"+skipped+" rows skipped or already imported.");
+    }catch(error){
+      alert("Book import failed: "+error.message);
+    }
+  };
+
+  reader.readAsText(file);
+}
+
+document.getElementById("bookFile").addEventListener("change",e=>{
+  const file=e.target.files[0];
+  if(file) importBooks(file);
+  e.target.value="";
+});
 
 function renderBooks(){
- const q=document.getElementById("bookSearch").value.toLowerCase();
- const genre=document.getElementById("genreSearch").value;
- const genres=[...new Set(books.map(b=>b.genre).filter(Boolean))].sort();
- const select=document.getElementById("genreSearch");
- const old=select.value;
- select.innerHTML='<option value="">All genres</option>'+
-  genres.map(g=>`<option value="${esc(g)}">${esc(g)}</option>`).join("");
- select.value=genres.includes(old)?old:"";
+  const query=(document.getElementById("bookSearch").value||"").toLowerCase();
+  const genre=document.getElementById("bookGenreFilter").value;
+  const status=document.getElementById("bookStatusFilter").value;
 
- const filtered=books.filter(b=>
-  (!genre||b.genre===genre)&&
-  [b.title,b.author,b.genre,b.code].join(" ").toLowerCase().includes(q)
- );
+  const genres=[...new Set(books.map(b=>b.genre||"Uncategorised"))].sort();
+  const select=document.getElementById("bookGenreFilter");
+  const old=select.value;
+  select.innerHTML='<option value="">All genres</option>'+
+    genres.map(g=>'<option value="'+escapeHTML(g)+'">'+escapeHTML(g)+'</option>').join("");
+  select.value=genres.includes(old)?old:"";
 
- document.getElementById("bookResults").innerHTML=filtered.length?
- `<table><thead><tr>
- <th>Title</th><th>Author</th><th>Genre</th>
- <th>Copy code</th><th>Status</th><th>Actions</th>
- </tr></thead><tbody>${filtered.map(b=>`
- <tr>
- <td><b>${esc(b.title)}</b><div class="muted">${esc(b.description)}</div></td>
- <td>${esc(b.author)}</td>
- <td>${esc(b.genre)}</td>
- <td>${esc(b.code)}</td>
- <td><span class="pill ${isAvailable(b)?"":"out"}">${isAvailable(b)?"Available":"On loan"}</span></td>
- <td>${role==="admin"?`
- <div class="actions">
- <button class="small" data-action="editBook" data-id="${esc(b.code)}">Edit</button>
- <button class="small danger" data-action="deleteBook" data-id="${esc(b.code)}">Delete</button>
- </div>`:"—"}</td>
- </tr>`).join("")}</tbody></table>`:
- '<div class="empty">No matching books found.</div>';
+  const filtered=books.filter(b=>{
+    const matches=(b.title+" "+b.author+" "+b.genre+" "+b.code).toLowerCase().includes(query);
+    const genreMatch=!genre||b.genre===genre;
+    const loaned=loans.some(l=>l.bookId===b.id&&!l.returned);
+    const statusMatch=!status||(status==="loaned"?loaned:!loaned);
+    return matches&&genreMatch&&statusMatch;
+  });
+
+  document.getElementById("bookTable").innerHTML=filtered.length?
+  '<table><thead><tr><th>Title</th><th>Author</th><th>Genre</th><th>Copy code</th><th>Status</th><th>Actions</th></tr></thead><tbody>'+
+  filtered.map(b=>{
+    const loaned=loans.some(l=>l.bookId===b.id&&!l.returned);
+    return '<tr><td>'+escapeHTML(b.title)+'</td><td>'+escapeHTML(b.author)+'</td><td>'+escapeHTML(b.genre)+'</td><td>'+escapeHTML(b.code)+'</td><td><span class="tag '+(loaned?"out":"")+'">'+(loaned?"On loan":"Available")+'</span></td><td><button class="small secondary" onclick="editBook(\''+b.id+'\')">Edit</button><button class="small danger" onclick="deleteBook(\''+b.id+'\')">Delete</button></td></tr>';
+  }).join("")+'</tbody></table>':
+  '<div class="empty">No books found. Add a book or import a CSV.</div>';
 }
 
-function bookForm(code=""){
- const b=books.find(x=>x.code===code)||{};
- openModal(`<h2>${code?"Edit book":"Add book copy"}</h2>
- <form id="bookForm">
- <div class="formgrid">
- <div class="wide"><label>Book title *</label><input name="title" required value="${esc(b.title)}"></div>
- <div><label>Author</label><input name="author" value="${esc(b.author)}"></div>
- <div><label>Genre</label><input name="genre" value="${esc(b.genre)}" placeholder="Fantasy, Adventure..."></div>
- <div class="wide"><label>Unique copy code *</label><input name="code" required value="${esc(b.code)}" ${code?"readonly":""}></div>
- <div class="wide"><label>Description</label><textarea name="description">${esc(b.description)}</textarea></div>
- </div>
- <div class="actions">
- <button class="primary">Save book</button>
- <button type="button" data-action="close">Cancel</button>
- </div></form>`);
- document.getElementById("bookForm").onsubmit=e=>{
-  e.preventDefault();
-  const d=Object.fromEntries(new FormData(e.target));
-  d.code=d.code.trim();
-  if(books.some(x=>x.code.toLowerCase()===d.code.toLowerCase()&&x.code!==code)){
-   alert("That copy code already exists.");return;
+function editBook(id){
+  const b=books.find(x=>x.id===id);
+  if(!b)return;
+  const title=prompt("Book title:",b.title);
+  if(title===null)return;
+  if(!title.trim()){alert("Title cannot be empty.");return;}
+  b.title=title.trim();
+  b.author=prompt("Author:",b.author)||"";
+  b.genre=prompt("Genre:",b.genre)||"Uncategorised";
+  b.isbn=prompt("ISBN:",b.isbn)||"";
+  persist();
+}
+
+function deleteBook(id){
+  if(loans.some(l=>l.bookId===id&&!l.returned)){
+    alert("This copy is currently on loan. Return it before deleting.");
+    return;
   }
-  if(code)books=books.map(x=>x.code===code?d:x);
-  else books.push(d);
-  closeModal();persist();
- };
-}
-
-function deleteBook(code){
- if(activeLoan(code)){alert("Return this book before deleting it.");return;}
- if(confirm("Delete this book copy?")){
-  books=books.filter(b=>b.code!==code);persist();
- }
+  if(confirm("Delete this book copy?")){
+    books=books.filter(b=>b.id!==id);
+    persist();
+  }
 }
 
 /* PUPILS */
-function renderPupils(){
- const q=document.getElementById("pupilSearch").value.toLowerCase();
- const filtered=pupils.filter(p=>
-  [p.name,p.year,p.id].join(" ").toLowerCase().includes(q)
- );
- document.getElementById("pupilResults").innerHTML=filtered.length?
- `<table><thead><tr><th>Name</th><th>Year</th><th>Pupil ID</th><th>Actions</th></tr></thead>
- <tbody>${filtered.map(p=>`<tr>
- <td><b>${esc(p.name)}</b></td><td>${esc(p.year)}</td><td>${esc(p.id)}</td>
- <td>${role==="admin"?`
- <div class="actions">
- <button class="small" data-action="editPupil" data-id="${esc(p.id)}">Edit</button>
- <button class="small danger" data-action="deletePupil" data-id="${esc(p.id)}">Remove</button>
- </div>`:"—"}</td></tr>`).join("")}</tbody></table>`:
- '<div class="empty">No pupils registered.</div>';
-}
+function addPupil(){
+  const name=document.getElementById("pupilName").value.trim();
+  const year=document.getElementById("pupilClass").value.trim();
+  if(!name){alert("Please enter a pupil name.");return;}
 
-function pupilForm(pid=""){
- const p=pupils.find(x=>x.id===pid)||{};
- const suggested=p.id||newID("P");
- openModal(`<h2>${pid?"Edit pupil":"Register pupil"}</h2>
- <form id="pupilForm"><div class="formgrid">
- <div class="wide"><label>Pupil name *</label><input name="name" required value="${esc(p.name)}"></div>
- <div><label>Year group</label><input name="year" value="${esc(p.year)}"></div>
- <div><label>Pupil ID *</label><input name="id" required value="${esc(suggested)}" ${pid?"readonly":""}></div>
- </div><p class="muted">Pupil IDs remain unchanged when editing a record.</p>
- <div class="actions"><button class="primary">Save pupil</button><button type="button" data-action="close">Cancel</button></div>
- </form>`);
- document.getElementById("pupilForm").onsubmit=e=>{
-  e.preventDefault();
-  const d=Object.fromEntries(new FormData(e.target));
-  d.id=d.id.trim();
-  if(pupils.some(x=>x.id.toLowerCase()===d.id.toLowerCase()&&x.id!==pid)){
-   alert("That pupil ID is already registered.");return;
+  if(pupils.some(p=>p.name.toLowerCase()===name.toLowerCase()&&
+    String(p.year||"").toLowerCase()===year.toLowerCase())){
+    alert("That pupil already appears in this class.");
+    return;
   }
-  if(pid)pupils=pupils.map(x=>x.id===pid?d:x);
-  else pupils.push(d);
-  closeModal();persist();
- };
+
+  pupils.push({id:uid("P"),name,year});
+  document.getElementById("pupilName").value="";
+  document.getElementById("pupilClass").value="";
+  persist();
 }
 
-function deletePupil(pid){
- if(loans.some(l=>l.pupilId===pid&&!l.returned)){
-  alert("This pupil has a book on loan. Record the return first.");return;
- }
- if(confirm("Remove this pupil from the register?")){
-  pupils=pupils.filter(p=>p.id!==pid);persist();
- }
+function importPupils(file){
+  const reader=new FileReader();
+  reader.onerror=()=>alert("Could not read the pupil CSV.");
+
+  reader.onload=()=>{
+    try{
+      const rows=parseCSV(reader.result);
+      if(!rows.length)throw new Error("The CSV is empty.");
+
+      const headers=rows.shift().map(normaliseHeader);
+      const nameIndex=headers.findIndex(h=>
+        ["name","pupil","pupilname","student","studentname"].includes(h)
+      );
+
+      if(nameIndex===-1)throw new Error("No pupil name column found.");
+
+      let added=0,skipped=0;
+
+      rows.forEach(row=>{
+        const name=csvValue(row,headers,["name","pupil name","pupil","student","student name"]);
+        const year=csvValue(row,headers,["class","year","year group","group"]);
+        if(!name){skipped++;return;}
+
+        const duplicate=pupils.some(p=>
+          p.name.trim().toLowerCase()===name.toLowerCase()&&
+          String(p.year||"").trim().toLowerCase()===year.toLowerCase()
+        );
+
+        if(duplicate){skipped++;return;}
+
+        pupils.push({id:uid("P"),name,year});
+        added++;
+      });
+
+      persist();
+      document.getElementById("pupilImportResult").textContent=
+        "Import complete: "+added+" pupils added; "+skipped+" rows skipped or duplicates.";
+      alert("Pupil import complete!\n"+added+" pupils added.\n"+skipped+" rows skipped or duplicates.");
+    }catch(error){
+      alert("Pupil import failed: "+error.message);
+    }
+  };
+
+  reader.readAsText(file);
 }
 
-/* BORROWING AND RETURNS */
-function showMessage(id,msg){
- const el=document.getElementById(id);
- el.textContent=msg;el.classList.remove("hidden");
+document.getElementById("pupilFile").addEventListener("change",e=>{
+  const file=e.target.files[0];
+  if(file)importPupils(file);
+  e.target.value="";
+});
+
+function renderPupils(){
+  const query=(document.getElementById("pupilSearch").value||"").toLowerCase();
+  const classes=[...new Set(pupils.map(p=>p.year||"Unassigned"))].sort();
+  const select=document.getElementById("pupilClassFilter");
+  const old=select.value;
+  select.innerHTML='<option value="">All classes</option>'+
+    classes.map(c=>'<option value="'+escapeHTML(c)+'">'+escapeHTML(c)+'</option>').join("");
+  select.value=classes.includes(old)?old:"";
+  const chosen=select.value;
+
+  const filtered=pupils.filter(p=>
+    (p.name+" "+p.id+" "+p.year).toLowerCase().includes(query)&&
+    (!chosen||(p.year||"Unassigned")===chosen)
+  );
+
+  document.getElementById("pupilTable").innerHTML=filtered.length?
+  '<table><thead><tr><th>Name</th><th>Class</th><th>Pupil ID</th><th>Actions</th></tr></thead><tbody>'+
+  filtered.map(p=>'<tr><td>'+escapeHTML(p.name)+'</td><td>'+escapeHTML(p.year||"")+'</td><td>'+escapeHTML(p.id)+'</td><td><button class="small secondary" onclick="editPupil(\''+p.id+'\')">Edit</button><button class="small danger" onclick="deletePupil(\''+p.id+'\')">Delete</button></td></tr>').join("")+
+  '</tbody></table>':
+  '<div class="empty">No pupils found. Add a pupil or import a CSV.</div>';
 }
 
-function borrow(){
- const pid=document.getElementById("borrowPupil").value.trim();
- const code=document.getElementById("borrowCode").value.trim();
- const pupil=pupils.find(p=>p.id.toLowerCase()===pid.toLowerCase());
- const book=books.find(b=>b.code.toLowerCase()===code.toLowerCase());
-
- if(!pupil){showMessage("borrowMessage","Pupil ID not found.");return;}
- if(!book){showMessage("borrowMessage","Book copy code not found.");return;}
- if(activeLoan(book.code)){showMessage("borrowMessage","This copy is already borrowed.");return;}
-
- loans.push({
-  id:newID("L"),code:book.code,title:book.title,
-  pupilId:pupil.id,pupilName:pupil.name,
-  date:today(),returned:false
- });
- document.getElementById("borrowCode").value="";
- showMessage("borrowMessage",book.title+" successfully borrowed by "+pupil.name+".");
- persist();
+function editPupil(id){
+  const p=pupils.find(x=>x.id===id);
+  if(!p)return;
+  const name=prompt("Pupil name:",p.name);
+  if(name===null)return;
+  if(!name.trim()){alert("Name cannot be empty.");return;}
+  p.name=name.trim();
+  p.year=prompt("Class / year group:",p.year||"")||"";
+  persist();
 }
 
-function returnBook(){
- const code=document.getElementById("returnCode").value.trim();
- const loan=[...loans].reverse().find(l=>
-  l.code.toLowerCase()===code.toLowerCase()&&!l.returned
- );
- if(!loan){showMessage("returnMessage","No active loan found for that code.");return;}
- loan.returned=true;loan.returnDate=today();
- document.getElementById("returnCode").value="";
- showMessage("returnMessage",loan.title+" has been returned successfully.");
- persist();
+function deletePupil(id){
+  if(loans.some(l=>l.pupilId===id&&!l.returned)){
+    alert("This pupil has a book on loan. Return it before deleting their record.");
+    return;
+  }
+  if(confirm("Delete this pupil record?")){
+    pupils=pupils.filter(p=>p.id!==id);
+    folders=folders.filter(f=>f.pupilId!==id);
+    persist();
+  }
+}
+
+/* LOANS */
+function borrowBook(){
+  const pupilId=document.getElementById("loanPupil").value;
+  const bookId=document.getElementById("loanBook").value;
+
+  if(!pupilId||!bookId){alert("Choose a pupil and an available book.");return;}
+
+  if(loans.some(l=>l.bookId===bookId&&!l.returned)){
+    alert("That copy is already on loan.");
+    return;
+  }
+
+  loans.push({
+    id:uid("L"),pupilId,bookId,
+    borrowed:new Date().toISOString(),
+    returned:false,
+    returnedDate:""
+  });
+
+  persist();
+  alert("Borrowing recorded.");
+}
+
+function returnBook(id){
+  const loan=loans.find(l=>l.id===id);
+  if(!loan)return;
+  loan.returned=true;
+  loan.returnedDate=new Date().toISOString();
+  persist();
 }
 
 function renderLoans(){
- const active=loans.filter(l=>!l.returned);
- document.getElementById("loanResults").innerHTML=active.length?
- `<table><thead><tr><th>Book</th><th>Code</th><th>Pupil</th><th>Borrowed</th></tr></thead>
- <tbody>${active.map(l=>`<tr>
- <td>${esc(l.title)}</td><td>${esc(l.code)}</td>
- <td>${esc(l.pupilName)} (${esc(l.pupilId)})</td><td>${esc(l.date)}</td>
- </tr>`).join("")}</tbody></table>`:
- '<div class="empty">No books are currently borrowed.</div>';
+  const pupilOptions=pupils.map(p=>
+    '<option value="'+escapeHTML(p.id)+'">'+escapeHTML(p.name)+' ('+escapeHTML(p.year||"") +')</option>'
+  ).join("");
 
- const history=[...loans].reverse();
- document.getElementById("historyResults").innerHTML=history.length?
- `<table><thead><tr><th>Book</th><th>Pupil</th><th>Borrowed</th><th>Returned</th><th>Status</th></tr></thead>
- <tbody>${history.map(l=>`<tr>
- <td>${esc(l.title)}</td><td>${esc(l.pupilName)}</td><td>${esc(l.date)}</td>
- <td>${esc(l.returnDate||"—")}</td>
- <td>${l.returned?"Returned":"On loan"}</td>
- </tr>`).join("")}</tbody></table>`:
- '<div class="empty">No loan history yet.</div>';
+  const bookOptions=books.filter(b=>
+    !loans.some(l=>l.bookId===b.id&&!l.returned)
+  ).map(b=>
+    '<option value="'+escapeHTML(b.id)+'">'+escapeHTML(b.title)+' — '+escapeHTML(b.code)+'</option>'
+  ).join("");
+
+  document.getElementById("loanPupil").innerHTML=pupilOptions;
+  document.getElementById("folderPupil").innerHTML=pupilOptions;
+  document.getElementById("loanBook").innerHTML=bookOptions;
+
+  const active=loans.filter(l=>!l.returned);
+  document.getElementById("currentLoans").innerHTML=active.length?
+  '<table><thead><tr><th>Pupil</th><th>Book</th><th>Copy code</th><th>Borrowed</th><th>Action</th></tr></thead><tbody>'+
+  active.map(l=>{
+    const p=pupils.find(x=>x.id===l.pupilId);
+    const b=books.find(x=>x.id===l.bookId);
+    return '<tr><td>'+escapeHTML(p?.name||"Unknown pupil")+'</td><td>'+escapeHTML(b?.title||"Unknown book")+'</td><td>'+escapeHTML(b?.code||"")+'</td><td>'+new Date(l.borrowed).toLocaleDateString()+'</td><td><button class="small green" onclick="returnBook(\''+l.id+'\')">Return</button></td></tr>';
+  }).join("")+'</tbody></table>':
+  '<div class="empty">There are no current loans.</div>';
+
+  const history=[...loans].reverse();
+  document.getElementById("loanHistory").innerHTML=history.length?
+  '<table><thead><tr><th>Pupil</th><th>Book</th><th>Borrowed</th><th>Returned</th><th>Status</th></tr></thead><tbody>'+
+  history.map(l=>{
+    const p=pupils.find(x=>x.id===l.pupilId);
+    const b=books.find(x=>x.id===l.bookId);
+    return '<tr><td>'+escapeHTML(p?.name||"Unknown")+'</td><td>'+escapeHTML(b?.title||"Unknown")+'</td><td>'+new Date(l.borrowed).toLocaleDateString()+'</td><td>'+(l.returnedDate?new Date(l.returnedDate).toLocaleDateString():"—")+'</td><td>'+(l.returned?"Returned":"On loan")+'</td></tr>';
+  }).join("")+'</tbody></table>':
+  '<div class="empty">No borrowing history yet.</div>';
 }
 
 /* READING FOLDERS */
-function folderForm(id=""){
- const f=folders.find(x=>x.id===id)||{};
- openModal(`<h2>${id?"Edit reading folder":"Add reading folder"}</h2>
- <form id="folderForm"><div class="formgrid">
- <div class="wide"><label>Folder name *</label><input name="name" required value="${esc(f.name)}"></div>
- <div><label>Pupil ID</label><input name="pupilId" value="${esc(f.pupilId)}"></div>
- <div><label>Support slot</label><select name="slot">
- <option ${f.slot==="Standard"?"selected":""}>Standard</option>
- <option ${f.slot==="Priority support"?"selected":""}>Priority support</option>
- </select></div></div>
- <div class="actions"><button class="primary">Save folder</button><button type="button" data-action="close">Cancel</button></div>
- </form>`);
- document.getElementById("folderForm").onsubmit=e=>{
-  e.preventDefault();
-  const d=Object.fromEntries(new FormData(e.target));
-  if(d.pupilId&&!pupils.some(p=>p.id===d.pupilId)){
-   alert("Pupil ID not found in the register.");return;
-  }
-  d.id=id||newID("F");
-  if(id)folders=folders.map(x=>x.id===id?d:x);
-  else folders.push(d);
-  closeModal();persist();
- };
+function addFolder(){
+  const pupilId=document.getElementById("folderPupil").value;
+  const name=document.getElementById("folderName").value.trim();
+  const target=document.getElementById("folderTarget").value.trim();
+
+  if(!pupilId||!name){alert("Choose a pupil and enter a folder name.");return;}
+
+  folders.push({id:uid("F"),pupilId,name,target,created:new Date().toISOString()});
+  document.getElementById("folderName").value="";
+  document.getElementById("folderTarget").value="";
+  persist();
 }
 
 function renderFolders(){
- document.getElementById("folderResults").innerHTML=folders.length?
- `<table><thead><tr><th>Folder</th><th>Pupil ID</th><th>Slot</th><th>Actions</th></tr></thead>
- <tbody>${folders.map(f=>`<tr>
- <td>${esc(f.name)}</td><td>${esc(f.pupilId||"—")}</td>
- <td>${esc(f.slot)}</td><td>${role==="admin"?`
- <div class="actions">
- <button class="small" data-action="editFolder" data-id="${esc(f.id)}">Edit</button>
- <button class="small danger" data-action="deleteFolder" data-id="${esc(f.id)}">Delete</button>
- </div>`:"—"}</td></tr>`).join("")}</tbody></table>`:
- '<div class="empty">No reading folders have been added.</div>';
+  document.getElementById("folderList").innerHTML=folders.length?
+  folders.map(f=>{
+    const p=pupils.find(x=>x.id===f.pupilId);
+    return '<div class="panel"><h3>'+escapeHTML(f.name)+'</h3><p><strong>Pupil:</strong> '+escapeHTML(p?.name||"Unknown")+'</p><p><strong>Target:</strong> '+escapeHTML(f.target||"Not set")+'</p><p class="muted">Created '+new Date(f.created).toLocaleDateString()+'</p><button class="small secondary" onclick="editFolder(\''+f.id+'\')">Edit</button><button class="small danger" onclick="deleteFolder(\''+f.id+'\')">Delete</button></div>';
+  }).join(""):'<div class="empty">No reading folders created yet.</div>';
+}
+
+function editFolder(id){
+  const f=folders.find(x=>x.id===id);
+  if(!f)return;
+  const name=prompt("Folder name:",f.name);
+  if(name===null)return;
+  f.name=name.trim()||f.name;
+  f.target=prompt("Reading target:",f.target)||"";
+  persist();
 }
 
 function deleteFolder(id){
- if(confirm("Delete this folder?")){
-  folders=folders.filter(f=>f.id!==id);persist();
- }
+  if(confirm("Delete this reading folder?")){
+    folders=folders.filter(f=>f.id!==id);
+    persist();
+  }
 }
 
-/* CSV IMPORT */
-function parseCSV(text){
- const rows=[];let row=[],cell="",quoted=false;
- for(let i=0;i<text.length;i++){
-  const c=text[i],next=text[i+1];
-  if(c==='"'&&quoted&&next==='"'){cell+='"';i++;}
-  else if(c==='"')quoted=!quoted;
-  else if(c===","&&!quoted){row.push(cell.trim());cell="";}
-  else if((c==="\n"||c==="\r")&&!quoted){
-   if(c==="\r"&&next==="\n")i++;
-   row.push(cell.trim());
-   if(row.some(x=>x!==""))rows.push(row);
-   row=[];cell="";
-  }else cell+=c;
- }
- row.push(cell.trim());
- if(row.some(x=>x!==""))rows.push(row);
- return rows;
+/* BACKUPS AND EXPORTS */
+function downloadFile(filename,content,type){
+  const blob=new Blob([content],{type});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download=filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
-function importCSV(file,type){
- const reader=new FileReader();
- reader.onload=()=>{
-  const rows=parseCSV(reader.result);
-  if(!rows.length){alert("The CSV file is empty.");return;}
-  const headers=rows.shift().map(x=>x.toLowerCase().replace(/^\uFEFF/,""));
-  let added=0,skipped=0;
-  rows.forEach(row=>{
-   const d={};
-   headers.forEach((h,i)=>d[h]=row[i]||"");
-   if(type==="books"){
-    const code=(d.code||"").trim();
-    if(!d.title||!code||books.some(b=>b.code.toLowerCase()===code.toLowerCase())){
-     skipped++;return;
+function downloadBackup(){
+  downloadFile("sen-library-backup.json",
+    JSON.stringify({books,pupils,loans,folders},null,2),
+    "application/json");
+}
+
+function restoreBackup(){
+  const file=document.getElementById("restoreFile").files[0];
+  if(!file){alert("Choose a backup file first.");return;}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(reader.result);
+      if(!Array.isArray(data.books)||!Array.isArray(data.pupils)||
+         !Array.isArray(data.loans)||!Array.isArray(data.folders)){
+        throw new Error("This is not a valid SEN Library backup.");
+      }
+      if(!confirm("This replaces the current records. Have you downloaded a backup?"))return;
+      books=data.books;
+      pupils=data.pupils;
+      loans=data.loans;
+      folders=data.folders;
+      persist();
+      alert("Backup restored.");
+    }catch(error){
+      alert("Restore failed: "+error.message);
     }
-    books.push({
-     title:d.title,author:d.author||"",genre:d.genre||"Fiction",
-     code,description:d.description||""
-    });
-   }else{
-    const name=(d.name||d.pupil||"").trim();
-    const pid=(d.id||d.pupilid||"").trim();
-    if(!name||!pid||pupils.some(p=>p.id.toLowerCase()===pid.toLowerCase())){
-     skipped++;return;
-    }
-    pupils.push({name,id:pid,year:d.year||""});
-   }
-   added++;
-  });
+  };
+  reader.readAsText(file);
+}
+
+function toCSV(rows){
+  return rows.map(row=>row.map(value=>
+    '"'+String(value??"").replace(/"/g,'""')+'"'
+  ).join(",")).join("\r\n");
+}
+
+function exportPupils(){
+  downloadFile("pupils.csv",toCSV([
+    ["name","class","id"],
+    ...pupils.map(p=>[p.name,p.year,p.id])
+  ]),"text/csv");
+}
+
+function exportBooks(){
+  downloadFile("books.csv",toCSV([
+    ["title","author","genre","isbn","copies","readingLevel","code"],
+    ...books.map(b=>[b.title,b.author,b.genre,b.isbn,1,b.readingLevel,b.code])
+  ]),"text/csv");
+}
+
+function exportLoans(){
+  downloadFile("loans.csv",toCSV([
+    ["pupil","book","copyCode","borrowed","returned","returnedDate"],
+    ...loans.map(l=>[
+      pupils.find(p=>p.id===l.pupilId)?.name||"",
+      books.find(b=>b.id===l.bookId)?.title||"",
+      books.find(b=>b.id===l.bookId)?.code||"",
+      l.borrowed,l.returned,l.returnedDate
+    ])
+  ]),"text/csv");
+}
+
+function downloadBookTemplate(){
+  downloadFile("book-template.csv",
+    "title,author,genre,isbn,copies,readingLevel\nMatilda,Roald Dahl,Fantasy,,3,\n",
+    "text/csv");
+}
+
+function downloadPupilTemplate(){
+  downloadFile("pupil-template.csv",
+    "name,class\nExample Pupil,SEN 101\n",
+    "text/csv");
+}
+
+/* ADMIN */
+function unlockAdmin(){
+  if(document.getElementById("adminPin").value==="2468"){
+    adminUnlocked=true;
+    document.getElementById("adminStatus").textContent="Admin tools unlocked for this session.";
+  }else{
+    document.getElementById("adminStatus").textContent="Incorrect PIN.";
+  }
+}
+
+function clearAllData(){
+  if(!adminUnlocked){
+    alert("Unlock administrator access first.");
+    return;
+  }
+  if(!confirm("This permanently deletes all library data in this browser. Continue?"))return;
+  if(!confirm("Final confirmation: delete all pupils, books, loans and folders?"))return;
+
+  books=[];
+  pupils=[];
+  loans=[];
+  folders=[];
   persist();
-  alert("Import complete! "+added+" added, "+skipped+" skipped.");
- };
- reader.readAsText(file);
+  alert("Library data cleared.");
 }
 
-document.getElementById("bookCSV").addEventListener("change",e=>{
- if(e.target.files[0])importCSV(e.target.files[0],"books");
- e.target.value="";
-});
-document.getElementById("pupilCSV").addEventListener("change",e=>{
- if(e.target.files[0])importCSV(e.target.files[0],"pupils");
- e.target.value="";
-});
+/* DASHBOARD AND RENDERING */
+function renderDashboard(){
+  const available=books.filter(b=>!loans.some(l=>l.bookId===b.id&&!l.returned)).length;
+  const active=loans.filter(l=>!l.returned);
 
-function downloadCSV(filename,content){
- const blob=new Blob([content],{type:"text/csv;charset=utf-8"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download=filename;a.click();
- URL.revokeObjectURL(url);
-}
+  document.getElementById("statPupils").textContent=pupils.length;
+  document.getElementById("statBooks").textContent=books.length;
+  document.getElementById("statAvailable").textContent=available;
+  document.getElementById("statLoans").textContent=active.length;
+  document.getElementById("statFolders").textContent=folders.length;
 
-/* BACKUPS */
-function exportBackup(){
- const data={
-  version:2,created:new Date().toISOString(),
-  books,pupils,loans,folders
- };
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download="sen-academy-library-backup.json";a.click();
- URL.revokeObjectURL(url);
-}
-
-document.getElementById("restoreFile").addEventListener("change",e=>{
- const file=e.target.files[0];
- if(!file)return;
- if(!confirm("Restoring replaces all current library records. Have you downloaded a backup?")){e.target.value="";return;}
- const reader=new FileReader();
- reader.onload=()=>{
-  try{
-   const d=JSON.parse(reader.result);
-   if(!Array.isArray(d.books)||!Array.isArray(d.pupils)||
-      !Array.isArray(d.loans)||!Array.isArray(d.folders)){
-    throw new Error("Invalid backup");
-   }
-   books=d.books;pupils=d.pupils;loans=d.loans;folders=d.folders;
-   persist();alert("Backup restored successfully.");
-  }catch(err){alert("That backup file could not be read.");}
- };
- reader.readAsText(file);e.target.value="";
-});
-
-/* BUTTON ACTIONS */
-document.addEventListener("click",e=>{
- const b=e.target.closest("[data-action]");
- if(!b)return;
- const action=b.dataset.action,id=b.dataset.id;
- switch(action){
-  case "addBook":bookForm();break;
-  case "editBook":bookForm(id);break;
-  case "deleteBook":deleteBook(id);break;
-  case "addPupil":pupilForm();break;
-  case "editPupil":pupilForm(id);break;
-  case "deletePupil":deletePupil(id);break;
-  case "addFolder":folderForm();break;
-  case "editFolder":folderForm(id);break;
-  case "deleteFolder":deleteFolder(id);break;
-  case "borrow":if(role!=="pupil")borrow();break;
-  case "return":if(role!=="pupil")returnBook();break;
-  case "close":closeModal();break;
-  case "export":exportBackup();break;
-  case "bookTemplate":
-   downloadCSV("book-template.csv",
-    "title,author,genre,code,description\nExample Book,Author,Fantasy,BOOK-001,Description\n");
-   break;
- }
-});
-
-/* SEARCH */
-document.getElementById("bookSearch").addEventListener("input",renderBooks);
-document.getElementById("genreSearch").addEventListener("change",renderBooks);
-document.getElementById("pupilSearch").addEventListener("input",renderPupils);
-
-/* OVERVIEW */
-function renderHome(){
- document.getElementById("totalBooks").textContent=books.length;
- document.getElementById("availableBooks").textContent=books.filter(isAvailable).length;
- document.getElementById("totalLoans").textContent=loans.filter(l=>!l.returned).length;
- document.getElementById("totalPupils").textContent=pupils.length;
-
- const recent=[...loans].reverse().slice(0,5);
- document.getElementById("recentActivity").innerHTML=recent.length?
- recent.map(l=>`<div style="padding:9px;border-bottom:1px solid var(--border)">
- <b>${esc(l.title)}</b> · ${esc(l.pupilName)} ·
- ${l.returned?"Returned":"Borrowed"} · ${esc(l.date)}
- </div>`).join(""):"No activity yet.";
- document.getElementById("storageInfo").textContent=
-  "Books: "+books.length+" · Pupils: "+pupils.length+
-  " · Loans: "+loans.length+" · Folders: "+folders.length;
+  const recent=[...loans].reverse().slice(0,6);
+  document.getElementById("recentLoans").innerHTML=recent.length?
+  '<table><thead><tr><th>Pupil</th><th>Book</th><th>Date</th><th>Status</th></tr></thead><tbody>'+
+  recent.map(l=>{
+    const p=pupils.find(x=>x.id===l.pupilId);
+    const b=books.find(x=>x.id===l.bookId);
+    return '<tr><td>'+escapeHTML(p?.name||"Unknown")+'</td><td>'+escapeHTML(b?.title||"Unknown")+'</td><td>'+new Date(l.borrowed).toLocaleDateString()+'</td><td>'+(l.returned?"Returned":"On loan")+'</td></tr>';
+  }).join("")+'</tbody></table>':
+  '<div class="empty">No borrowing recorded yet.</div>';
 }
 
 function renderAll(){
- renderHome();renderBooks();renderPupils();renderLoans();renderFolders();
+  renderDashboard();
+  renderBooks();
+  renderPupils();
+  renderLoans();
+  renderFolders();
 }
 
-/* START */
+loadData();
 renderAll();
-setRole("staff");
 </script>
 </body>
 </html>
